@@ -369,3 +369,32 @@ test_that("gglikert_side()", {
     )
   )
 })
+
+test_that("gglikert can show observed response counts in question labels", {
+  skip_if_not_installed("labelled")
+
+  levels <- c("Disagree", "Neutral", "Agree")
+  data <- data.frame(
+    q1 = factor(c("Agree", "Disagree", NA, "Agree"), levels = levels),
+    q2 = factor(c(NA, "Agree", NA, "Neutral"), levels = levels),
+    weight = c(10, 5, 3, 1)
+  )
+  axis_labels <- function(plot) {
+    ggplot2::ggplot_build(plot)$layout$panel_params[[1]]$y$get_labels()
+  }
+
+  expect_equal(
+    axis_labels(gglikert(data, include = q1:q2, weights = weight)),
+    c("q2", "q1")
+  )
+  expect_equal(
+    axis_labels(gglikert(
+      data,
+      include = q1:q2,
+      weights = weight,
+      variable_labels = c(q1 = "Question one"),
+      add_n = TRUE
+    )),
+    c("q2 (n = 2)", "Question one (n = 3)")
+  )
+})

@@ -1,5 +1,8 @@
 # ggstats (development version)
 
+* `gglikert(add_n = TRUE)` shows the number of observed responses
+  in each y-axis label (#131).
+
 # ggstats 0.14.0
 
 **Improvements**
