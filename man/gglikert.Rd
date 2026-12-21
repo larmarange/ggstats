@@ -41,7 +41,8 @@ gglikert(
   facet_rows = NULL,
   facet_cols = NULL,
   facet_label_wrap = 50,
-  symmetric = FALSE
+  symmetric = FALSE,
+  add_n = FALSE
 )
 
 gglikert_data(
@@ -226,6 +227,9 @@ dimension (see examples)}
 \code{\link[ggplot2:label_wrap_gen]{ggplot2::label_wrap_gen()}}}
 
 \item{symmetric}{should the x-axis be symmetric?}
+
+\item{add_n}{Append the unweighted number of non-missing responses to each
+y-axis label. Counts are computed across facets.}
 
 \item{add_median_line}{add a vertical line at 50\%?}
 

@@ -75,6 +75,8 @@
 #' of the center level be added to the total proportions?
 #' @param totals_hjust horizontal adjustment of totals labels on the x axis
 #' @param y_reverse should the y axis be reversed?
+#' @param add_n Append the unweighted number of non-missing responses to each
+#'   y-axis label. Counts are computed across facets.
 #' @param y_label_wrap number of characters per line for y axis labels, see
 #' [scales::label_wrap()]
 #' @param reverse_likert if `TRUE`, will reverse the default stacking order,
@@ -216,7 +218,8 @@ gglikert <- function(data,
                      facet_rows = NULL,
                      facet_cols = NULL,
                      facet_label_wrap = 50,
-                     symmetric = FALSE) {
+                     symmetric = FALSE,
+                     add_n = FALSE) {
   data <-
     gglikert_data(
       data,
@@ -412,9 +415,22 @@ gglikert <- function(data,
       scale_x_continuous(labels = label_percent_abs(suffix = labels_suffix))
   }
 
+  wrap_labels <- scales::label_wrap(y_label_wrap)
+  label_y <- wrap_labels
+  if (add_n) {
+    counts <- table(data[[y]][!is.na(data$.answer)])
+    label_y <- function(labels) {
+      present <- !is.na(labels)
+      labels[present] <- paste0(
+        labels[present], " (n = ", counts[labels[present]], ")"
+      )
+      wrap_labels(labels)
+    }
+  }
+
   p <- p +
     labs(x = NULL, y = NULL, fill = NULL) +
-    scale_y_discrete(labels = scales::label_wrap(y_label_wrap)) +
+    scale_y_discrete(labels = label_y) +
     theme_light() +
     theme(
       legend.position = "bottom",
