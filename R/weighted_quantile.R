@@ -75,6 +75,10 @@ weighted.quantile <- function(x, w, probs = seq(0, 1, 0.25),
   if (all(w == 0)) {
     cli::cli_abort("All weights are zero", call. = FALSE)
   }
+  # Only observations with positive mass belong in the interpolation.
+  positive <- w > 0
+  x <- x[positive]
+  w <- w[positive]
   oo <- order(x)
   x <- x[oo]
   w <- w[oo]
