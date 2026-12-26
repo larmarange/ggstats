@@ -38,19 +38,13 @@ associated with them.
 The \code{i}th observation \code{x[i]} is treated as having a weight proportional to
 \code{w[i]}.
 
-The weighted median is a value \code{m} such that the total weight of data less
-than or equal to \code{m} is equal to half the total weight. More generally, the
-weighted quantile with probability \code{p} is a value \code{q} such that the total
-weight of data less than or equal to \code{q} is equal to \code{p} times the total
-weight.
-
-If there is no such value, then
+The weighted median is the weighted quantile at probability 0.5.
+For probability \code{p}, the target is \code{p} times the total weight:
 \itemize{
-\item if \code{type = 1}, the next largest value is returned (this is the
-right-continuous inverse of the left-continuous cumulative distribution
-function);
-\item if \code{type = 2}, the average of the two surrounding values is returned
-(the average of the right-continuous and left-continuous inverses);
+\item if \code{type = 1}, the first value whose cumulative weight reaches the target
+is returned;
+\item if \code{type = 2}, the same rule applies, except that at an exact interior
+boundary the two adjacent values are averaged, as in \code{\link[stats:quantile]{stats::quantile()}};
 \item if \code{type = 4}, linear interpolation is performed.
 }
 
