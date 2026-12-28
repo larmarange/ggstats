@@ -50,20 +50,15 @@ A numeric vector.
 The `i`th observation `x[i]` is treated as having a weight proportional
 to `w[i]`.
 
-The weighted median is a value `m` such that the total weight of data
-less than or equal to `m` is equal to half the total weight. More
-generally, the weighted quantile with probability `p` is a value `q`
-such that the total weight of data less than or equal to `q` is equal to
-`p` times the total weight.
+The weighted median is the weighted quantile at probability 0.5. For
+probability `p`, the target is `p` times the total weight:
 
-If there is no such value, then
+- if `type = 1`, the first value whose cumulative weight reaches the
+  target is returned;
 
-- if `type = 1`, the next largest value is returned (this is the
-  right-continuous inverse of the left-continuous cumulative
-  distribution function);
-
-- if `type = 2`, the average of the two surrounding values is returned
-  (the average of the right-continuous and left-continuous inverses);
+- if `type = 2`, the same rule applies, except that at an exact interior
+  boundary the two adjacent values are averaged, as in
+  [`stats::quantile()`](https://rdrr.io/r/stats/quantile.html);
 
 - if `type = 4`, linear interpolation is performed.
 
@@ -77,7 +72,7 @@ default for `weighted.quantile()` is `type = 4`.
 x <- 1:20
 w <- runif(20)
 weighted.median(x, w)
-#> [1] 9.5
+#> [1] 10
 weighted.quantile(x, w)
 #>        0%       25%       50%       75%      100% 
 #>  1.000000  4.656370  9.511679 16.012960 20.000000 

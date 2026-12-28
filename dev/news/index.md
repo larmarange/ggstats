@@ -4,6 +4,8 @@
 
 ## ggstats 0.14.0
 
+CRAN release: 2026-09-02
+
 **Improvements**
 
 - new arguments `labels_suffix` and `totals_suffix` for
