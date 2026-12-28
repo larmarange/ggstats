@@ -1,5 +1,15 @@
 # ggstats (development version)
 
+**Bug fix**
+
+* `weighted.quantile()` with `type = 2` now gives the same results as
+  `stats::quantile()` for equal weights: the two surrounding values are
+  averaged only at an exact cumulative weight boundary (#135)
+* observations with a zero weight are now ignored in `weighted.median()` and
+  `weighted.quantile()` (#136)
+* fixed the `dodged` argument being overwritten when passed to
+  `ggcoef_dodged()` or `ggcoef_compare()` through `...`
+
 # ggstats 0.14.0
 
 **Improvements**
