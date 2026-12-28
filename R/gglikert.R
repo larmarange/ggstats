@@ -801,6 +801,7 @@ gglikert_stacked <- function(data,
                              factor_to_sort = ".question",
                              data_fun = NULL,
                              add_labels = TRUE,
+                             labels_type = c("prop", "count", "ratio"),
                              labels_size = 3.5,
                              labels_color = "auto",
                              labels_accuracy = 1,
@@ -811,6 +812,8 @@ gglikert_stacked <- function(data,
                              y_label_wrap = 50,
                              reverse_fill = TRUE,
                              width = .9) {
+  labels_type <- match.arg(labels_type)
+
   data <-
     gglikert_data(
       data,
@@ -850,46 +853,58 @@ gglikert_stacked <- function(data,
       width = width
     )
 
-  if (add_labels && labels_color == "auto") {
-    p <- p +
-      geom_text(
-        mapping = aes(
-          label = label_percent_abs(
-            hide_below = labels_hide_below,
-            accuracy = labels_accuracy,
-            suffix = labels_suffix
-          )(after_stat(prop)),
-          color = after_scale(hex_bw(.data$fill))
-        ),
-        stat = StatProp,
-        complete = "fill",
-        position = position_fill(
-          vjust = .5,
-          reverse = reverse_fill
-        ),
-        size = labels_size
+  if (add_labels) {
+    label_mapping <- switch(labels_type,
+      prop = aes(
+        label = label_percent_abs(
+          hide_below = labels_hide_below,
+          accuracy = labels_accuracy,
+          suffix = labels_suffix
+        )(after_stat(prop))
+      ),
+      count = aes(
+        label = label_number_abs(
+          hide_below = labels_hide_below,
+          accuracy = 1
+        )(after_stat(count))
+      ),
+      ratio = aes(
+        label = .label_ratio_abs(
+          hide_below = labels_hide_below,
+          accuracy = 1
+        )(after_stat(count), after_stat(denominator))
       )
-  }
+    )
 
-  if (add_labels && labels_color != "auto") {
-    p <- p +
-      geom_text(
-        mapping = aes(
-          label = label_percent_abs(
-            hide_below = labels_hide_below,
-            accuracy = labels_accuracy,
-            suffix = labels_suffix
-          )(after_stat(prop))
-        ),
-        stat = StatProp,
-        complete = "fill",
-        position = position_fill(
-          vjust = .5,
-          reverse = reverse_fill
-        ),
-        size = labels_size,
-        color = labels_color
-      )
+    if (labels_color == "auto") {
+      p <- p +
+        geom_text(
+          mapping = aes(
+            !!!label_mapping,
+            color = after_scale(hex_bw(.data$fill))
+          ),
+          stat = StatProp,
+          complete = "fill",
+          position = position_fill(
+            vjust = .5,
+            reverse = reverse_fill
+          ),
+          size = labels_size
+        )
+    } else {
+      p <- p +
+        geom_text(
+          mapping = label_mapping,
+          stat = StatProp,
+          complete = "fill",
+          position = position_fill(
+            vjust = .5,
+            reverse = reverse_fill
+          ),
+          size = labels_size,
+          color = labels_color
+        )
+    }
   }
 
   if (add_median_line) {
@@ -945,12 +960,14 @@ gglikert_side <- function(
   cutoff = NULL,
   data_fun = NULL,
   add_labels = TRUE,
+  labels_type = c("prop", "count", "ratio"),
   labels_size = 3.5,
   labels_color = "auto",
   labels_accuracy = 1,
   labels_suffix = "%",
   labels_hide_below = .05,
   add_totals = TRUE,
+  totals_type = labels_type,
   totals_size = labels_size,
   totals_color = "black",
   totals_accuracy = labels_accuracy,
@@ -968,6 +985,9 @@ gglikert_side <- function(
   symmetric = FALSE,
   coord_ratio = NULL
 ) {
+  labels_type <- match.arg(labels_type)
+  totals_type <- match.arg(totals_type, c("prop", "count", "ratio"))
+
   if (!is.character(side_values))
     cli::cli_abort("{.arg side_values} should be character.")
 
@@ -1006,12 +1026,14 @@ gglikert_side <- function(
       cutoff = cutoff,
       data_fun = "as_is",
       add_labels = add_labels,
+      labels_type = labels_type,
       labels_size = labels_size,
       labels_color = labels_color,
       labels_accuracy = labels_accuracy,
       labels_suffix = labels_suffix,
       labels_hide_below = labels_hide_below,
       add_totals = add_totals,
+      totals_type = totals_type,
       totals_size = totals_size,
       totals_color = totals_color,
       totals_accuracy = totals_accuracy,
@@ -1043,6 +1065,7 @@ gglikert_side <- function(
       cutoff = 0,
       data_fun = "as_is",
       add_labels = add_labels,
+      labels_type = labels_type,
       labels_size = labels_size,
       labels_color = labels_color,
       labels_accuracy = labels_accuracy,
