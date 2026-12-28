@@ -267,7 +267,7 @@ test_that("ggcoef_*() and multinom models", {
 })
 
 
-test_that("ggcoef_model() works with tieders not returning p-values", {
+test_that("ggcoef_model() works with tidiers not returning p-values", {
   skip_if_not_installed("broom.helpers")
   skip_on_cran()
 
@@ -325,7 +325,7 @@ test_that("ggcoef_compare() does not produce an error with an include", {
   )
 })
 
-test_that("ggcoef_model() works with pairwise contratst", {
+test_that("ggcoef_model() works with pairwise contrasts", {
   skip_if_not_installed("broom.helpers")
   skip_if_not_installed("emmeans")
   mod <- lm(Sepal.Length ~ Sepal.Width + Species, data = iris)

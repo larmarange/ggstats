@@ -305,6 +305,75 @@ test_that("hex_bw_threshold()", {
   )
 })
 
+test_that("gglikert() and gglikert_side() check their inputs", {
+  skip_if_not_installed("labelled")
+  likert_levels <- c("SD", "D", "N", "A", "SA")
+  df <- dplyr::tibble(
+    q1 = factor(c("SD", "D", "N", "A", "SA"), levels = likert_levels),
+    q2 = factor(c("N", "A", "A", "SA", "SD"), levels = likert_levels)
+  )
+
+  expect_error(
+    gglikert(df, y = dplyr::everything()),
+    "should select only one column"
+  )
+  expect_error(
+    gglikert(df, weights = q1),
+    "should correspond to a numerical variable"
+  )
+  expect_error(
+    gglikert(df, weights = c(q1, q2)),
+    "should select only one column"
+  )
+  expect_error(
+    gglikert(df, factor_to_sort = c(".question", ".answer")),
+    "should select only one column"
+  )
+  expect_error(
+    gglikert_side(df, side_values = 1:2),
+    "should be character"
+  )
+})
+
+test_that(".sort_mean() and .sort_median() work", {
+  x <- factor(c("SD", "D", "N", "A", "SA"),
+    levels = c("SD", "D", "N", "A", "SA")
+  )
+  w <- rep(1, 5)
+
+  expect_equal(.sort_mean(x, w), 3)
+  expect_equal(.sort_mean(x, w, exclude_fill_values = "SD"), 2.5)
+
+  expect_equal(.sort_median(x, w), 3)
+  expect_equal(.sort_median(x, w, exclude_fill_values = "SD"), 2.5)
+})
+
+test_that("gglikert() works with add_totals = \"left\" or \"right\"", {
+  skip_if_not_installed("labelled")
+  likert_levels <- c("SD", "D", "N", "A", "SA")
+  df <- dplyr::tibble(
+    q1 = factor(c("SD", "D", "N", "A", "SA"), levels = likert_levels),
+    q2 = factor(c("N", "A", "A", "SA", "SD"), levels = likert_levels)
+  )
+
+  expect_s3_class(gglikert(df, add_totals = "left"), "ggplot")
+  expect_s3_class(gglikert(df, add_totals = "right"), "ggplot")
+})
+
+test_that("gglikert_side() works with two side values", {
+  skip_if_not_installed("labelled")
+  likert_levels <- c("SD", "D", "N", "A", "SA")
+  df <- dplyr::tibble(
+    q1 = factor(c("SD", "D", "N", "A", "SA"), levels = likert_levels),
+    q2 = factor(c("N", "A", "A", "SA", "SD"), levels = likert_levels)
+  )
+
+  expect_s3_class(
+    gglikert_side(df, side_values = c("left", "right")),
+    "patchwork"
+  )
+})
+
 test_that("gglikert_side()", {
   skip_on_cran()
   skip_if_not_installed("labelled")

@@ -173,3 +173,18 @@ test_that("geom_prop_bar() & geom_prop_text() & geom_prop_connector()", {
     p
   )
 })
+
+test_that("stat_prop() rejects an explicit y parameter", {
+  expect_error(stat_prop(y = "Survived"), "must not be used with a")
+})
+
+test_that("stat_prop() rejects both x and y aesthetics", {
+  library(ggplot2)
+  d <- as.data.frame(Titanic)
+  expect_error(
+    ggplot_build(
+      ggplot(d) + aes(x = Class, y = Survived, weight = Freq) + stat_prop()
+    ),
+    "can only have an"
+  )
+})

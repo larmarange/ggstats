@@ -122,3 +122,12 @@ test_that("geom_diverging() & associates", {
     p
   )
 })
+
+test_that("likert_var() works", {
+  expect_equal(likert_var(list(ymax = 1)), "ymax")
+  expect_equal(likert_var(list(y = 1)), "y")
+  expect_warning(
+    expect_null(likert_var(list())),
+    "Stacking requires"
+  )
+})
