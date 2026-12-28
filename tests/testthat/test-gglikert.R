@@ -292,6 +292,88 @@ test_that("hex_bw()", {
   expect_equal(hex_bw("#444444"), "#ffffff")
 })
 
+test_that("hex_bw_threshold()", {
+  # one hex color code per value
+  expect_equal(
+    hex_bw_threshold(c("#FFFFFF", "#000000"), c(0.5, 2), threshold = 1),
+    c("#000000", "#ffffff")
+  )
+  # values below the threshold are always black, regardless of the color
+  expect_equal(
+    hex_bw_threshold(c("#000000", "#000000"), c(0.5, 2), threshold = 1),
+    c("#000000", "#ffffff")
+  )
+})
+
+test_that("gglikert() and gglikert_side() check their inputs", {
+  skip_if_not_installed("labelled")
+  likert_levels <- c("SD", "D", "N", "A", "SA")
+  df <- dplyr::tibble(
+    q1 = factor(c("SD", "D", "N", "A", "SA"), levels = likert_levels),
+    q2 = factor(c("N", "A", "A", "SA", "SD"), levels = likert_levels)
+  )
+
+  expect_error(
+    gglikert(df, y = dplyr::everything()),
+    "should select only one column"
+  )
+  expect_error(
+    gglikert(df, weights = q1),
+    "should correspond to a numerical variable"
+  )
+  expect_error(
+    gglikert(df, weights = c(q1, q2)),
+    "should select only one column"
+  )
+  expect_error(
+    gglikert(df, factor_to_sort = c(".question", ".answer")),
+    "should select only one column"
+  )
+  expect_error(
+    gglikert_side(df, side_values = 1:2),
+    "should be character"
+  )
+})
+
+test_that(".sort_mean() and .sort_median() work", {
+  x <- factor(c("SD", "D", "N", "A", "SA"),
+    levels = c("SD", "D", "N", "A", "SA")
+  )
+  w <- rep(1, 5)
+
+  expect_equal(.sort_mean(x, w), 3)
+  expect_equal(.sort_mean(x, w, exclude_fill_values = "SD"), 2.5)
+
+  expect_equal(.sort_median(x, w), 3)
+  expect_equal(.sort_median(x, w, exclude_fill_values = "SD"), 2.5)
+})
+
+test_that("gglikert() works with add_totals = \"left\" or \"right\"", {
+  skip_if_not_installed("labelled")
+  likert_levels <- c("SD", "D", "N", "A", "SA")
+  df <- dplyr::tibble(
+    q1 = factor(c("SD", "D", "N", "A", "SA"), levels = likert_levels),
+    q2 = factor(c("N", "A", "A", "SA", "SD"), levels = likert_levels)
+  )
+
+  expect_s3_class(gglikert(df, add_totals = "left"), "ggplot")
+  expect_s3_class(gglikert(df, add_totals = "right"), "ggplot")
+})
+
+test_that("gglikert_side() works with two side values", {
+  skip_if_not_installed("labelled")
+  likert_levels <- c("SD", "D", "N", "A", "SA")
+  df <- dplyr::tibble(
+    q1 = factor(c("SD", "D", "N", "A", "SA"), levels = likert_levels),
+    q2 = factor(c("N", "A", "A", "SA", "SD"), levels = likert_levels)
+  )
+
+  expect_s3_class(
+    gglikert_side(df, side_values = c("left", "right")),
+    "patchwork"
+  )
+})
+
 test_that("gglikert_side()", {
   skip_on_cran()
   skip_if_not_installed("labelled")
@@ -367,5 +449,57 @@ test_that("gglikert_side()", {
       cutoff = 0,
       add_totals = FALSE
     )
+  )
+})
+
+test_that("gglikert() accepts custom variable labels", {
+  skip_if_not_installed("labelled")
+  likert_levels <- c("SD", "D", "N", "A", "SA")
+  df <- dplyr::tibble(
+    q1 = factor(c("SD", "D", "N", "A", "SA"), levels = likert_levels),
+    q2 = factor(c("N", "A", "A", "SA", "SD"), levels = likert_levels)
+  )
+
+  expect_s3_class(
+    gglikert(df, variable_labels = list(q1 = "Ma question")),
+    "ggplot"
+  )
+})
+
+test_that(".prop_*() and .sort_*() accept non-factor input", {
+  w <- c(1, 1, 1)
+
+  expect_equal(.prop_higher(c(1, 2, 3), w), 0.5)
+  expect_equal(.prop_lower(c(1, 2, 3), w), 0.5)
+  expect_equal(.sort_mean(c(1, 2, 3), w), 2)
+  expect_equal(.sort_median(c(1, 2, 3), w), 2)
+})
+
+test_that("gglikert_stacked() and gglikert_side() handle numeric y", {
+  skip_if_not_installed("labelled")
+  likert_levels <- c("SD", "D", "N", "A", "SA")
+  df <- dplyr::tibble(
+    q1 = factor(c("SD", "D", "N", "A", "SA"), levels = likert_levels),
+    q2 = factor(c("N", "A", "A", "SA", "SD"), levels = likert_levels)
+  )
+  # a numeric column left out of `include` stays numeric after the pivot
+  df_grp <- dplyr::tibble(
+    q1 = factor(c("SD", "D", "N", "A", "SA"), levels = likert_levels),
+    grp = c(1, 2, 3, 4, 5)
+  )
+
+  expect_error(
+    gglikert_stacked(df, y = dplyr::everything()),
+    "should select only one column"
+  )
+  # non-factor y columns are converted to factors
+  expect_s3_class(
+    gglikert_stacked(df_grp, include = q1, y = grp),
+    "ggplot"
+  )
+  # coord_ratio is computed from unique values for non-factors
+  expect_s3_class(
+    gglikert_side(df_grp, side_values = "x", include = q1, y = grp),
+    "patchwork"
   )
 })

@@ -78,7 +78,7 @@ ggcoef_model(
   mod_simple,
   variable_labels = c(
     day = "Week day",
-    time = "Time (lunch or dinner ?)",
+    time = "Time (lunch or dinner?)",
     total_bill = "Total of the bill"
   )
 )
@@ -91,7 +91,7 @@ ggcoef_model(
   mod_simple,
   variable_labels = c(
     day = "Week day",
-    time = "Time (lunch or dinner ?)",
+    time = "Time (lunch or dinner?)",
     total_bill = "Total of the bill"
   ),
   facet_labeller = ggplot2::label_wrap_gen(10)
@@ -308,7 +308,7 @@ mod |> ggcoef_faceted(
 
 ## Comparing several models
 
-You can easily compare several models with `ggcoef_compare()`. To be noted, `ggcoef_compare()` is not compatible with multinomial or multi-components models.
+You can easily compare several models with `ggcoef_compare()`. Note that, `ggcoef_compare()` is not compatible with multinomial or multi-components models.
 
 ```{r}
 mod1 <- lm(Fertility ~ ., data = swiss)

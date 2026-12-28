@@ -68,3 +68,21 @@ test_that("phi coefficients", {
     c(-0.236, 0.236, -0.149, 0.149, -0.107, 0.107, 0.375, -0.375)
   )
 })
+
+test_that("augment_chisq_add_phi() checks its input", {
+  skip_if_not_installed("broom")
+  expect_error(
+    augment_chisq_add_phi(list(statistic = c(Z = 1.5))),
+    "should be the result of a chi-squared test"
+  )
+  # inputs without any statistic no longer fail cryptically
+  expect_error(
+    augment_chisq_add_phi(list(a = 1)),
+    "should be the result of a chi-squared test"
+  )
+  # other hypothesis tests are rejected with the same message
+  expect_error(
+    augment_chisq_add_phi(stats::t.test(1:10)),
+    "should be the result of a chi-squared test"
+  )
+})

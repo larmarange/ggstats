@@ -267,7 +267,7 @@ test_that("ggcoef_*() and multinom models", {
 })
 
 
-test_that("ggcoef_model() works with tieders not returning p-values", {
+test_that("ggcoef_model() works with tidiers not returning p-values", {
   skip_if_not_installed("broom.helpers")
   skip_on_cran()
 
@@ -325,7 +325,7 @@ test_that("ggcoef_compare() does not produce an error with an include", {
   )
 })
 
-test_that("ggcoef_model() works with pairwise contratst", {
+test_that("ggcoef_model() works with pairwise contrasts", {
   skip_if_not_installed("broom.helpers")
   skip_if_not_installed("emmeans")
   mod <- lm(Sepal.Length ~ Sepal.Width + Species, data = iris)
@@ -497,4 +497,87 @@ test_that("ggcoef_*() and multicomponents models", {
       )
     )
   )
+})
+
+test_that("ggcoef_model() handles p-value display options", {
+  skip_if_not_installed("broom.helpers")
+
+  mod <- lm(mpg ~ hp + wt, data = mtcars)
+
+  # p-values without significance stars
+  expect_s3_class(
+    ggcoef_model(mod, signif_stars = FALSE),
+    "ggplot"
+  )
+
+  # undocumented feature: pre-computed data can be passed directly
+  expect_s3_class(
+    ggcoef_model(NULL, data = ggcoef_data(mod)),
+    "ggplot"
+  )
+})
+
+test_that("ggcoef_table() checks its inputs", {
+  skip_if_not_installed("broom.helpers")
+
+  mod <- lm(mpg ~ hp + wt, data = mtcars)
+
+  # deprecated argument
+  expect_error(
+    ggcoef_table(mod, table_witdhs = 10),
+    class = "lifecycle_error_deprecated"
+  )
+
+  # groups without confidence intervals
+  expect_s3_class(
+    ggcoef_table(mod, add_pairwise_contrasts = TRUE, conf.int = FALSE),
+    "patchwork"
+  )
+
+  # facet_row without y
+  expect_s3_class(
+    ggcoef_table(mod, facet_row = "var_label"),
+    "patchwork"
+  )
+})
+
+test_that("ggcoef_dodged() and ggcoef_faceted() can return data", {
+  skip_if_not_installed("broom.helpers")
+
+  mod <- lm(mpg ~ hp + wt, data = mtcars)
+
+  expect_s3_class(ggcoef_dodged(mod, return_data = TRUE), "data.frame")
+  expect_s3_class(ggcoef_faceted(mod, return_data = TRUE), "data.frame")
+})
+
+test_that("ggcoef_table() handles grouped models without CIs", {
+  skip_if_not_installed("broom.helpers")
+  skip_if_not_installed("nnet")
+
+  hec <- as.data.frame(HairEyeColor)
+  mod <- nnet::multinom(
+    Hair ~ Eye + Sex,
+    data = hec,
+    weights = hec$Freq
+  )
+
+  # grouped data (group_by column) without conf.low/conf.high
+  expect_s3_class(
+    ggcoef_table(mod, exponentiate = TRUE, conf.int = FALSE),
+    "patchwork"
+  )
+})
+
+test_that("ggcoef_plot() adds a term column when missing", {
+  skip_if_not_installed("broom.helpers")
+
+  d <- dplyr::tibble(
+    label = c("a", "b"),
+    var_label = c("L1", "L2"),
+    estimate = c(1, 2),
+    conf.low = c(0.5, 1.5),
+    conf.high = c(1.5, 2.5)
+  )
+
+  expect_s3_class(ggcoef_plot(data = d), "ggplot")
 })

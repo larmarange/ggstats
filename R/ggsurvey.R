@@ -5,7 +5,7 @@
 #' corresponding aesthetic.
 #'
 #' Graphs will be correct as long as only weights are required
-#' to compute the graph. However, statistic or geometry requiring
+#' to compute the graph. However, statistics or geometries requiring
 #' correct variance computation (like [ggplot2::geom_smooth()]) will
 #' be statistically incorrect.
 #'

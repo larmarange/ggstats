@@ -131,7 +131,7 @@ syntax}
 accepts \link[dplyr:select]{tidy-select} syntax}
 
 \item{y}{name of the variable to be plotted on \code{y} axis (relevant when
-\code{.question} is mapped to "facets, see examples),
+\code{.question} is mapped to "facets"; see examples),
 accepts \link[dplyr:select]{tidy-select} syntax}
 
 \item{variable_labels}{a named list or a named vector of custom variable
@@ -143,9 +143,9 @@ to the answers (see \code{sort_method})? One of "none" (default), "ascending" or
 
 \item{sort_method}{method used to sort the variables: \code{"prop"} sort according
 to the proportion of answers higher than the centered level, \code{"prop_lower"}
-according to the proportion lower than the centered level,  \code{"mean"}
-considers answer as a score and sort according to the mean score, \code{"median"}
-used the median and the majority judgment rule for tie-breaking.}
+according to the proportion lower than the centered level, \code{"mean"}
+considers the answer as a score and sorts according to the mean score,
+\code{"median"} uses the median and the majority judgment rule for tie-breaking.}
 
 \item{sort_prop_include_center}{when sorting with \code{"prop"} and if the number
 of levels is uneven, should half of the central level be taken into account
@@ -162,9 +162,9 @@ see \code{\link[=position_likert]{position_likert()}}}
 
 \item{cutoff}{number of categories to be displayed negatively (i.e. on the
 left of the x axis or the bottom of the y axis), could be a decimal value:
-\code{2} to display negatively the two first categories, \code{2.5} to display
-negatively the two first categories and half of the third, \code{2.2} to display
-negatively the two first categories and a fifth of the third (see examples).
+\code{2} to display the first two categories negatively, \code{2.5} to display
+the first two categories and half of the third negatively, \code{2.2} to display
+the first two categories and a fifth of the third negatively (see examples).
 By default (\code{NULL}), it will be equal to the number of categories divided
 by 2, i.e. it will be centered.}
 
@@ -188,7 +188,7 @@ generated dataset at the end of \code{gglikert_data()}}
 \code{\link[=label_percent_abs]{label_percent_abs()}}}
 
 \item{add_totals}{should the total proportions of negative and positive
-answers be added to plot? You could also use \verb{"left'} or \code{"right"} to display
+answers be added to plot? You could also use \code{"left"} or \code{"right"} to display
 totals only on one side.}
 
 \item{totals_size}{size of the total proportions}
@@ -248,10 +248,10 @@ bar plot.
 You could use \code{gglikert_data()} to just produce the dataset to be plotted.
 
 If variable labels have been defined (see \code{\link[labelled:var_label]{labelled::var_label()}}), they will
-be considered. You can also pass custom variables labels with the
+be considered. You can also pass custom variable labels with the
 \code{variable_labels} argument.
 
-\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}} \code{gglikert_side()} allows to display
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}} \code{gglikert_side()} allows you to display
 certain values (e.g. don't knows) on the side.
 }
 \examples{

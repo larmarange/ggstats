@@ -1,7 +1,7 @@
 #' Geometries for diverging bar plots
 #'
 #' These geometries are variations of [ggplot2::geom_bar()] and
-#' [ggplot2::geom_text()] but provides different set of default values.
+#' [ggplot2::geom_text()] but provide a different set of default values.
 #'
 #' - `geom_diverging()` is designed for stacked diverging bar plots, using
 #'   [position_diverging()].
@@ -13,16 +13,16 @@
 #' To add labels on the bar plots, simply use `geom_diverging_text()`,
 #' `geom_likert_text()`, or `geom_pyramid_text()`.
 #'
-#' All these geometries relies on [stat_prop()].
+#' All these geometries rely on [stat_prop()].
 #'
 #' @param mapping Optional set of aesthetic mappings.
 #' @param data The data to be displayed in this layers.
 #' @param position A position adjustment to use on the data for this layer.
 #' @param ... Other arguments passed on to [`ggplot2::geom_bar()`]
-#' @param complete An aesthetic for those unobserved values should be completed,
-#' see [`stat_prop()`].
-#' @param default_by Name of an aesthetic determining denominators by default,
-#' see [`stat_prop()`].
+#' @param complete An aesthetic for those unobserved values should be completed.
+#' See [`stat_prop()`].
+#' @param default_by Name of an aesthetic determining denominators by default.
+#' See [`stat_prop()`].
 #' @export
 #' @examples
 #' library(ggplot2)

@@ -262,7 +262,7 @@ List of additional parameter to pass to
 \code{\link[emmeans:emmeans]{emmeans::emmeans()}} when computing pairwise contrasts.}
 
 \item{significance}{level (between 0 and 1) below which a
-coefficient is consider to be significantly different from 0
+coefficient is considered to be significantly different from 0
 (or 1 if \code{exponentiate = TRUE}), \code{NULL} for not highlighting
 such coefficients}
 
@@ -392,10 +392,10 @@ then pass your customized \code{tibble} to \code{ggcoef_plot()}.
 with estimates, confidence intervals and p-values
 
 \item \code{ggcoef_dodged()}: a dodged variation of \code{\link[=ggcoef_model]{ggcoef_model()}} for
-multi groups models
+multi-group models
 
 \item \code{ggcoef_faceted()}: a faceted variation of \code{\link[=ggcoef_model]{ggcoef_model()}} for
-multi groups models
+multi-group models
 
 \item \code{ggcoef_compare()}: designed for displaying several models on the same
 plot.
@@ -505,7 +505,7 @@ ggcoef_model(
   mod_simple,
   variable_labels = c(
     day = "Week day",
-    time = "Time (lunch or dinner ?)",
+    time = "Time (lunch or dinner?)",
     total_bill = "Total of the bill"
   )
 )
@@ -514,7 +514,7 @@ ggcoef_model(
   mod_simple,
   variable_labels = c(
     day = "Week day",
-    time = "Time (lunch or dinner ?)",
+    time = "Time (lunch or dinner?)",
     total_bill = "Total of the bill"
   ),
   facet_labeller = ggplot2::label_wrap_gen(10)
@@ -523,7 +523,7 @@ ggcoef_model(
 # do not display variable facets but add colour guide
 ggcoef_model(mod_simple, facet_row = NULL, colour_guide = TRUE)
 
-# works also with with polynomial terms
+# works also with polynomial terms
 mod_poly <- lm(
   tip ~ poly(total_bill, 3) + day,
   data = tips,

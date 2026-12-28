@@ -119,7 +119,7 @@ See also \code{\link[broom.helpers:all_continuous]{all_continuous()}}, \code{\li
 and \code{\link[broom.helpers:all_interaction]{all_interaction()}}.}
 
 \item{significance}{level (between 0 and 1) below which a
-coefficient is consider to be significantly different from 0
+coefficient is considered to be significantly different from 0
 (or 1 if \code{exponentiate = TRUE}), \code{NULL} for not highlighting
 such coefficients}
 

@@ -1,8 +1,8 @@
 #' Colour scale for Likert-type plots
 #'
 #' This scale is similar to other diverging discrete colour scales, but allows
-#' to change the "center" of the scale using `cutoff` argument, as used by
-#' [position_likert()].
+#' you to change the "center" of the scale using the `cutoff` argument, as used
+#' by [position_likert()].
 #'
 #' @param name The name of the scale. Used as the axis or legend title.
 #' If `waiver()`, the default, the name of the scale is taken from the first

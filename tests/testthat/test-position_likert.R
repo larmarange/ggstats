@@ -90,6 +90,7 @@ test_that("position_likert()", {
 })
 
 test_that("geom_diverging() & associates", {
+  skip_on_cran()
   library(ggplot2)
   p <-
     ggplot(diamonds) +
@@ -119,5 +120,34 @@ test_that("geom_diverging() & associates", {
   expect_doppelganger(
     "geom_pyramid and geom_pyramid_text",
     p
+  )
+})
+
+test_that("likert_var() works", {
+  expect_equal(likert_var(list(ymax = 1)), "ymax")
+  expect_equal(likert_var(list(y = 1)), "y")
+  expect_warning(
+    expect_null(likert_var(list())),
+    "Stacking requires"
+  )
+})
+
+test_that("position_likert() checks cutoff", {
+  library(ggplot2)
+  expect_error(
+    ggplot_build(
+      ggplot(diamonds) +
+        aes(y = clarity, fill = cut) +
+        geom_bar(position = position_likert(cutoff = -1))
+    ),
+    "cannot be negative"
+  )
+  expect_error(
+    ggplot_build(
+      ggplot(diamonds) +
+        aes(y = clarity, fill = cut) +
+        geom_bar(position = position_likert(cutoff = 99))
+    ),
+    "cannot be higher than the number of categories"
   )
 })

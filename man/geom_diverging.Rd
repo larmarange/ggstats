@@ -72,15 +72,15 @@ geom_pyramid_text(
 
 \item{...}{Other arguments passed on to \code{\link[ggplot2:geom_bar]{ggplot2::geom_bar()}}}
 
-\item{complete}{An aesthetic for those unobserved values should be completed,
-see \code{\link[=stat_prop]{stat_prop()}}.}
+\item{complete}{An aesthetic for those unobserved values should be completed.
+See \code{\link[=stat_prop]{stat_prop()}}.}
 
-\item{default_by}{Name of an aesthetic determining denominators by default,
-see \code{\link[=stat_prop]{stat_prop()}}.}
+\item{default_by}{Name of an aesthetic determining denominators by default.
+See \code{\link[=stat_prop]{stat_prop()}}.}
 }
 \description{
 These geometries are variations of \code{\link[ggplot2:geom_bar]{ggplot2::geom_bar()}} and
-\code{\link[ggplot2:geom_text]{ggplot2::geom_text()}} but provides different set of default values.
+\code{\link[ggplot2:geom_text]{ggplot2::geom_text()}} but provide a different set of default values.
 }
 \details{
 \itemize{
@@ -95,7 +95,7 @@ proportions of the total instead of counts.
 To add labels on the bar plots, simply use \code{geom_diverging_text()},
 \code{geom_likert_text()}, or \code{geom_pyramid_text()}.
 
-All these geometries relies on \code{\link[=stat_prop]{stat_prop()}}.
+All these geometries rely on \code{\link[=stat_prop]{stat_prop()}}.
 }
 \examples{
 library(ggplot2)

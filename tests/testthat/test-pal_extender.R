@@ -7,3 +7,13 @@ test_that("pal_extender() works", {
   expect_false(any(is.na(pal_e(20))))
   expect_length(pal_e(20), 20L)
 })
+
+test_that("scale_fill_extended() and scale_colour_extended() work", {
+  sc <- scale_colour_extended()
+  expect_s3_class(sc, "ScaleDiscrete")
+  expect_equal(sc$aesthetics, "colour")
+
+  sf <- scale_fill_extended(pal = scales::brewer_pal(palette = "PiYG"))
+  expect_s3_class(sf, "ScaleDiscrete")
+  expect_equal(sf$aesthetics, "fill")
+})

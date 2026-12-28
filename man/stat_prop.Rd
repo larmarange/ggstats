@@ -109,7 +109,7 @@ be completed for unobserved values (see example).}
 
 \item{default_by}{If the \strong{by} aesthetic is not available, name of another
 aesthetic that will be used to determine the denominators (e.g. \code{"fill"}),
-or \code{NULL} or \code{"total"} to compute proportions of the total. To be noted,
+or \code{NULL} or \code{"total"} to compute proportions of the total. Note that,
 \code{default_by = "x"} works both for vertical and horizontal bars.}
 }
 \value{
@@ -118,7 +118,7 @@ A \code{ggplot2} plot with the added statistic.
 \description{
 \code{stat_prop()} is a variation of \code{\link[ggplot2:stat_count]{ggplot2::stat_count()}} allowing to
 compute custom proportions according to the \strong{by} aesthetic defining
-the denominator (i.e. all proportions for a same value of \strong{by} will
+the denominator (i.e. all proportions for the same value of \strong{by} will
 sum to 1). If the \strong{by} aesthetic is not specified, denominators will be
 determined according to the \code{default_by} argument.
 }

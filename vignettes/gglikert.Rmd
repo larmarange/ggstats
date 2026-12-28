@@ -205,7 +205,7 @@ gglikert(df, y_label_wrap = 200)
 
 By default, Likert plots will be centered, i.e. displaying the same number of categories on each side on the graph. When the number of categories is odd, half of the "central" category is displayed negatively and half positively.
 
-It is possible to control where to center the graph, using the `cutoff` argument, representing the number of categories to be displayed negatively: `2` to display the two first categories negatively and the others positively; `2.25` to display the two first categories and a quarter of the third negatively.
+It is possible to control where to center the graph, using the `cutoff` argument, representing the number of categories to be displayed negatively: `2` to display the first two categories negatively and the others positively; `2.25` to display the first two categories and a quarter of the third negatively.
 
 ```{r}
 gglikert(df, cutoff = 0)
@@ -353,7 +353,7 @@ ggplot(gglikert_data(df)) +
 
 ## Weighted data
 
-`gglikert()`, `gglikert_stacked()`, `gglikert_side()` and `gglikert_data()` accepts a `weights` argument, allowing to specify statistical weights.
+`gglikert()`, `gglikert_stacked()`, `gglikert_side()` and `gglikert_data()` accept a `weights` argument, allowing you to specify statistical weights.
 
 ```{r}
 df$sampling_weights <- runif(nrow(df))

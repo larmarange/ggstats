@@ -21,7 +21,7 @@ weighted.quantile(x, w, probs = seq(0, 1, 0.25), na.rm = TRUE, type = 4)
 \item{na.rm}{a logical indicating whether to ignore \code{NA} values}
 
 \item{type}{Integer specifying the rule for calculating the median or
-quantile, corresponding to the rules available for \code{stats:quantile()}.
+quantile, corresponding to the rules available for \code{stats::quantile()}.
 The only valid choices are type=1, 2 or 4. See Details.}
 
 \item{probs}{probabilities for which the quantiles should be computed, a
@@ -31,7 +31,7 @@ numeric vector of values between 0 and 1}
 A numeric vector.
 }
 \description{
-Compute the median or quantiles a set of numbers which have weights
+Compute the median or quantiles of a set of numbers which have weights
 associated with them.
 }
 \details{

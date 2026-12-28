@@ -1,6 +1,6 @@
 #' Weighted Median and Quantiles
 #'
-#' Compute the median or quantiles a set of numbers which have weights
+#' Compute the median or quantiles of a set of numbers which have weights
 #' associated with them.
 #'
 #' @param x a numeric vector of values
@@ -9,7 +9,7 @@
 #' numeric vector of values between 0 and 1
 #' @param na.rm a logical indicating whether to ignore `NA` values
 #' @param type Integer specifying the rule for calculating the median or
-#' quantile, corresponding to the rules available for `stats:quantile()`.
+#' quantile, corresponding to the rules available for `stats::quantile()`.
 #' The only valid choices are type=1, 2 or 4. See Details.
 #' @details
 #' The `i`th observation `x[i]` is treated as having a weight proportional to

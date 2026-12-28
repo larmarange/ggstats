@@ -106,8 +106,8 @@ the default plot specification, e.g. \code{\link[ggplot2:annotation_borders]{ann
 A \code{ggplot2} plot with the added statistic.
 }
 \description{
-This statistic will compute the mean of \strong{y} aesthetic for
-each unique value of \strong{x}, taking into account \strong{weight}
+This statistic will compute the mean of the \strong{y} aesthetic for
+each unique value of \strong{x}, taking into account the \strong{weight}
 aesthetic if provided.
 }
 \section{Computed variables}{
