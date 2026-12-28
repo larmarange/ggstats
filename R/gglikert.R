@@ -7,10 +7,10 @@
 #' You could use `gglikert_data()` to just produce the dataset to be plotted.
 #'
 #' If variable labels have been defined (see [labelled::var_label()]), they will
-#' be considered. You can also pass custom variables labels with the
+#' be considered. You can also pass custom variable labels with the
 #' `variable_labels` argument.
 #'
-#' `r lifecycle::badge("experimental")` `gglikert_side()` allows to display
+#' `r lifecycle::badge("experimental")` `gglikert_side()` allows you to display
 #' certain values (e.g. don't knows) on the side.
 #'
 #' @param data a data frame, a data frame extension (e.g. a tibble),
@@ -20,7 +20,7 @@
 #' @param weights optional variable name of a weighting variable,
 #' accepts [tidy-select][dplyr::select] syntax
 #' @param y name of the variable to be plotted on `y` axis (relevant when
-#' `.question` is mapped to "facets, see examples),
+#' `.question` is mapped to "facets"; see examples),
 #' accepts [tidy-select][dplyr::select] syntax
 #' @param variable_labels a named list or a named vector of custom variable
 #' labels
@@ -29,9 +29,9 @@
 #' "descending"
 #' @param sort_method method used to sort the variables: `"prop"` sort according
 #' to the proportion of answers higher than the centered level, `"prop_lower"`
-#' according to the proportion lower than the centered level,  `"mean"`
-#' considers answer as a score and sort according to the mean score, `"median"`
-#' used the median and the majority judgment rule for tie-breaking.
+#' according to the proportion lower than the centered level, `"mean"`
+#' considers the answer as a score and sorts according to the mean score,
+#' `"median"` uses the median and the majority judgment rule for tie-breaking.
 #' @param sort_prop_include_center when sorting with `"prop"` and if the number
 #' of levels is uneven, should half of the central level be taken into account
 #' to compute the proportion?
@@ -44,9 +44,9 @@
 #' see [position_likert()]
 #' @param cutoff number of categories to be displayed negatively (i.e. on the
 #' left of the x axis or the bottom of the y axis), could be a decimal value:
-#' `2` to display negatively the two first categories, `2.5` to display
-#' negatively the two first categories and half of the third, `2.2` to display
-#' negatively the two first categories and a fifth of the third (see examples).
+#' `2` to display the first two categories negatively, `2.5` to display
+#' the first two categories and half of the third negatively, `2.2` to display
+#' the first two categories and a fifth of the third negatively (see examples).
 #' By default (`NULL`), it will be equal to the number of categories divided
 #' by 2, i.e. it will be centered.
 #' @param data_fun for advanced usage, custom function to be applied to the
@@ -62,7 +62,7 @@
 #' @param labels_hide_below if provided, values below will be masked, see
 #' [label_percent_abs()]
 #' @param add_totals should the total proportions of negative and positive
-#' answers be added to plot? You could also use `"left'` or `"right"` to display
+#' answers be added to plot? You could also use `"left"` or `"right"` to display
 #' totals only on one side.
 #' @param totals_size size of the total proportions
 #' @param totals_color color of the total proportions

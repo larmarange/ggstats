@@ -21,7 +21,7 @@
 #' @param show_p_values if `TRUE`, add p-value to labels
 #' @param signif_stars if `TRUE`, add significant stars to labels
 #' @param significance level (between 0 and 1) below which a
-#'   coefficient is consider to be significantly different from 0
+#'   coefficient is considered to be significantly different from 0
 #'   (or 1 if `exponentiate = TRUE`), `NULL` for not highlighting
 #'   such coefficients
 #' @param significance_labels optional vector with custom labels
@@ -129,7 +129,7 @@
 #'   mod_simple,
 #'   variable_labels = c(
 #'     day = "Week day",
-#'     time = "Time (lunch or dinner ?)",
+#'     time = "Time (lunch or dinner?)",
 #'     total_bill = "Total of the bill"
 #'   )
 #' )
@@ -138,7 +138,7 @@
 #'   mod_simple,
 #'   variable_labels = c(
 #'     day = "Week day",
-#'     time = "Time (lunch or dinner ?)",
+#'     time = "Time (lunch or dinner?)",
 #'     total_bill = "Total of the bill"
 #'   ),
 #'   facet_labeller = ggplot2::label_wrap_gen(10)
@@ -147,7 +147,7 @@
 #' # do not display variable facets but add colour guide
 #' ggcoef_model(mod_simple, facet_row = NULL, colour_guide = TRUE)
 #'
-#' # works also with with polynomial terms
+#' # works also with polynomial terms
 #' mod_poly <- lm(
 #'   tip ~ poly(total_bill, 3) + day,
 #'   data = tips,
@@ -633,7 +633,7 @@ ggcoef_table <- function(
 }
 
 #' @describeIn ggcoef_model a dodged variation of [ggcoef_model()] for
-#' multi groups models
+#' multi-group models
 #' @export
 ggcoef_dodged <- function(
   model,
@@ -706,7 +706,7 @@ ggcoef_dodged <- function(
 }
 
 #' @describeIn ggcoef_model a faceted variation of [ggcoef_model()] for
-#' multi groups models
+#' multi-group models
 #' @export
 ggcoef_faceted <- function(
   model,

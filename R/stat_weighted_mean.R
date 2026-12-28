@@ -1,7 +1,7 @@
 #' Compute weighted y mean
 #'
-#' This statistic will compute the mean of **y** aesthetic for
-#' each unique value of **x**, taking into account **weight**
+#' This statistic will compute the mean of the **y** aesthetic for
+#' each unique value of **x**, taking into account the **weight**
 #' aesthetic if provided.
 #'
 #' @section Computed variables:

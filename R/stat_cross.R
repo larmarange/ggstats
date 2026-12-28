@@ -50,7 +50,7 @@
 #'   scale_size_area(max_size = 20)
 #'
 #' \donttest{
-#' # custom shape and fill colour based on phi coeffients
+#' # custom shape and fill colour based on phi coefficients
 #' ggplot(d) +
 #'   aes(
 #'     x = Class, y = Survived, weight = Freq,
@@ -186,11 +186,11 @@ StatCross <- ggplot2::ggproto(
 #' Phi coefficients are a measurement of the degree of association
 #' between two binary variables.
 #'
-#' - A value between -1.0 to -0.7 indicates a strong negative association.
-#' - A value between -0.7 to -0.3 indicates a weak negative association.
-#' - A value between -0.3 to +0.3 indicates a little or no association.
-#' - A value between +0.3 to +0.7 indicates a weak positive association.
-#' - A value between +0.7 to +1.0 indicates a strong positive association.
+#' - A value between -1.0 and -0.7 indicates a strong negative association.
+#' - A value between -0.7 and -0.3 indicates a weak negative association.
+#' - A value between -0.3 and +0.3 indicates a little or no association.
+#' - A value between +0.3 and +0.7 indicates a weak positive association.
+#' - A value between +0.7 and +1.0 indicates a strong positive association.
 #' @export
 #' @param x a chi-squared test as returned by [stats::chisq.test()]
 #' @return A `tibble`.

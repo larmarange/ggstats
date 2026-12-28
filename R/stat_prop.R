@@ -2,7 +2,7 @@
 #'
 #' `stat_prop()` is a variation of [ggplot2::stat_count()] allowing to
 #' compute custom proportions according to the **by** aesthetic defining
-#' the denominator (i.e. all proportions for a same value of **by** will
+#' the denominator (i.e. all proportions for the same value of **by** will
 #' sum to 1). If the **by** aesthetic is not specified, denominators will be
 #' determined according to the `default_by` argument.
 #'
@@ -12,7 +12,7 @@
 #'   be completed for unobserved values (see example).
 #' @param default_by If the **by** aesthetic is not available, name of another
 #' aesthetic that will be used to determine the denominators (e.g. `"fill"`),
-#' or `NULL` or `"total"` to compute proportions of the total. To be noted,
+#' or `NULL` or `"total"` to compute proportions of the total. Note that,
 #' `default_by = "x"` works both for vertical and horizontal bars.
 #' @section Aesthetics:
 #' `stat_prop()` understands the following aesthetics
@@ -179,7 +179,7 @@ StatProp <- ggplot2::ggproto("StatProp", ggplot2::Stat,
     if (is.character(data$by)) data$by <- factor(data$by)
 
     # sum weights for each combination of by and aesthetics
-    # the use of . allows to consider all aesthetics defined in data
+    # the use of . allows considering all aesthetics defined in data
     panel <- stats::aggregate(weight ~ ., data = data, sum, na.rm = TRUE)
 
     names(panel)[which(names(panel) == "weight")] <- "count"
