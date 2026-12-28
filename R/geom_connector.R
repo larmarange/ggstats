@@ -246,11 +246,14 @@ undim <- function(x) {
     return(x)
   }
 
+  # rownames must be captured before the dimension is removed
+  nms <- rownames(x)
+
   dim(x) <- NULL
 
-  if (length(dim) == 1L && !is.null(rownames(x))) {
+  if (length(dim) == 1L && !is.null(nms)) {
     # Preserve names of 1D arrays
-    names(x) <- rownames(x)
+    names(x) <- nms
   }
 
   x
