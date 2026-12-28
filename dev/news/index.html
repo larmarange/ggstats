@@ -43,7 +43,10 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="ggstats-development-version">ggstats (development version)<a class="anchor" aria-label="anchor" href="#ggstats-development-version"></a></h2>
-<p><strong>Bug fix</strong></p>
+<p><strong>Improvements</strong></p>
+<ul><li>new arguments <code>labels_type</code> and <code>totals_type</code> (<code>"prop"</code>, <code>"count"</code> or <code>"ratio"</code>) for <code><a href="../reference/gglikert.html">gglikert()</a></code>, <code><a href="../reference/gglikert.html">gglikert_stacked()</a></code> and <code><a href="../reference/gglikert.html">gglikert_side()</a></code>: labels and totals can now display counts or ratios (e.g. <code>45/150</code>) instead of proportions (<a href="https://github.com/larmarange/ggstats/issues/133" class="external-link">#133</a>)</li>
+<li>new argument <code>append_n_to_question</code> (<code>"none"</code>, <code>"unweighted"</code> or <code>"weighted"</code>) for <code><a href="../reference/gglikert.html">gglikert()</a></code>, <code><a href="../reference/gglikert.html">gglikert_stacked()</a></code>, <code><a href="../reference/gglikert.html">gglikert_side()</a></code> and <code><a href="../reference/gglikert.html">gglikert_data()</a></code>: the number of respondents can now be appended to the question labels, e.g. <code>"q1 (n = 45)"</code> (<a href="https://github.com/larmarange/ggstats/issues/131" class="external-link">#131</a>)</li>
+</ul><p><strong>Bug fix</strong></p>
 <ul><li>
 <code><a href="../reference/weighted.median.html">weighted.quantile()</a></code> with <code>type = 2</code> now gives the same results as <code><a href="https://rdrr.io/r/stats/quantile.html" class="external-link">stats::quantile()</a></code> for equal weights: the two surrounding values are averaged only at an exact cumulative weight boundary (<a href="https://github.com/larmarange/ggstats/issues/135" class="external-link">#135</a>)</li>
 <li>observations with a zero weight are now ignored in <code><a href="../reference/weighted.median.html">weighted.median()</a></code> and <code><a href="../reference/weighted.median.html">weighted.quantile()</a></code> (<a href="https://github.com/larmarange/ggstats/issues/136" class="external-link">#136</a>)</li>

@@ -20,13 +20,16 @@ gglikert(
   exclude_fill_values = NULL,
   cutoff = NULL,
   data_fun = NULL,
+  append_n_to_question = c("none", "unweighted", "weighted"),
   add_labels = TRUE,
+  labels_type = c("prop", "count", "ratio"),
   labels_size = 3.5,
   labels_color = "auto",
   labels_accuracy = 1,
   labels_suffix = "%",
   labels_hide_below = 0.05,
   add_totals = TRUE,
+  totals_type = labels_type,
   totals_size = labels_size,
   totals_color = "black",
   totals_accuracy = labels_accuracy,
@@ -55,7 +58,8 @@ gglikert_data(
   factor_to_sort = ".question",
   exclude_fill_values = NULL,
   cutoff = NULL,
-  data_fun = NULL
+  data_fun = NULL,
+  append_n_to_question = c("none", "unweighted", "weighted")
 )
 
 gglikert_stacked(
@@ -69,7 +73,9 @@ gglikert_stacked(
   sort_prop_include_center = FALSE,
   factor_to_sort = ".question",
   data_fun = NULL,
+  append_n_to_question = c("none", "unweighted", "weighted"),
   add_labels = TRUE,
+  labels_type = c("prop", "count", "ratio"),
   labels_size = 3.5,
   labels_color = "auto",
   labels_accuracy = 1,
@@ -95,13 +101,16 @@ gglikert_side(
   factor_to_sort = ".question",
   cutoff = NULL,
   data_fun = NULL,
+  append_n_to_question = c("none", "unweighted", "weighted"),
   add_labels = TRUE,
+  labels_type = c("prop", "count", "ratio"),
   labels_size = 3.5,
   labels_color = "auto",
   labels_accuracy = 1,
   labels_suffix = "%",
   labels_hide_below = 0.05,
   add_totals = TRUE,
+  totals_type = labels_type,
   totals_size = labels_size,
   totals_color = "black",
   totals_accuracy = labels_accuracy,
@@ -201,9 +210,26 @@ gglikert_side(
   for advanced usage, custom function to be applied to the generated
   dataset at the end of `gglikert_data()`
 
+- append_n_to_question:
+
+  append the number of respondents to the question labels, e.g.
+  `"q1 (n = 45)"`: `"unweighted"` counts the non-missing answers,
+  `"weighted"` sums their weights; `"none"` (the default) does not
+  append anything. The number of respondents is computed over the whole
+  dataset, i.e. the same value is displayed in every facet panel. The
+  labels are modified at the very end of `gglikert_data()`, after
+  `data_fun`.
+
 - add_labels:
 
   should percentage labels be added to the plot?
+
+- labels_type:
+
+  what to display in the labels: proportions (`"prop"`, the default),
+  weighted counts (`"count"`), or the ratio `count/denominator`
+  (`"ratio"`, e.g. `"45/150"`)? Note that bars are always displayed as
+  proportions, and the x axis is not affected by this argument.
 
 - labels_size:
 
@@ -219,22 +245,31 @@ gglikert_side(
 
   accuracy of the percentages, see
   [`scales::label_percent()`](https://scales.r-lib.org/reference/label_percent.html)
+  (only used when `labels_type = "prop"`)
 
 - labels_suffix:
 
   text displayed after the percentages, see
   [`scales::label_percent()`](https://scales.r-lib.org/reference/label_percent.html)
+  (only used when `labels_type = "prop"`)
 
 - labels_hide_below:
 
   if provided, values below will be masked, see
-  [`label_percent_abs()`](https://larmarange.github.io/ggstats/dev/reference/label_number_abs.md)
+  [`label_percent_abs()`](https://larmarange.github.io/ggstats/dev/reference/label_number_abs.md);
+  applied to proportions when `labels_type = "prop"`, and to counts
+  otherwise
 
 - add_totals:
 
   should the total proportions of negative and positive answers be added
   to plot? You could also use `"left"` or `"right"` to display totals
   only on one side.
+
+- totals_type:
+
+  what to display in the totals (`"prop"`, `"count"` or `"ratio"`, see
+  `labels_type`); defaults to `labels_type`
 
 - totals_size:
 
@@ -400,6 +435,21 @@ gglikert(df, reverse_likert = TRUE)
 gglikert(df, add_totals = FALSE, add_labels = FALSE)
 
 
+# Counts or ratios instead of proportions (labels and totals)
+gglikert(df, labels_type = "count")
+
+
+gglikert(df, labels_type = "ratio", labels_size = 2.5)
+
+
+gglikert(
+  df,
+  labels_type = "count",
+  totals_type = "ratio",
+  totals_include_center = TRUE
+)
+
+
 gglikert(
   df,
   totals_include_center = TRUE,
@@ -455,6 +505,10 @@ f <- function(d) {
 gglikert(df, include = q1:q6, data_fun = f)
 
 
+# Append the number of respondents to the question labels
+gglikert(df, append_n_to_question = "unweighted")
+
+
 # Custom center
 gglikert(df, cutoff = 2)
 
@@ -470,6 +524,9 @@ gglikert_stacked(df, q1:q6)
 
 
 gglikert_stacked(df, q1:q6, add_median_line = TRUE, sort = "asc")
+
+
+gglikert_stacked(df, q1:q6, labels_type = "ratio")
 
 
 # \donttest{
@@ -492,5 +549,12 @@ gglikert_side(
   side_values = "Neither agree nor disagree",
   cutoff = 0,
   add_totals = FALSE
+)
+
+
+gglikert_side(
+  df,
+  side_values = "Neither agree nor disagree",
+  labels_type = "ratio"
 )
 ```

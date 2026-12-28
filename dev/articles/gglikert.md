@@ -164,6 +164,59 @@ gglikert(
 
 ![](gglikert_files/figure-html/unnamed-chunk-10-1.png)
 
+### Counts or ratios
+
+By default, labels and totals display proportions. With
+`labels_type = "count"` or `"ratio"`, they display counts or the ratio
+`count/denominator` (e.g. `45/150`) instead. Note that bars are always
+displayed as proportions, and the x axis is not affected by this
+argument.
+
+``` r
+
+gglikert(df, labels_type = "count")
+```
+
+![](gglikert_files/figure-html/unnamed-chunk-11-1.png)
+
+``` r
+
+gglikert(df, labels_type = "ratio")
+```
+
+![](gglikert_files/figure-html/unnamed-chunk-12-1.png)
+
+`totals_type` defaults to `labels_type` and can be customized
+separately.
+
+``` r
+
+gglikert(df, labels_type = "count", totals_type = "ratio")
+```
+
+![](gglikert_files/figure-html/unnamed-chunk-13-1.png)
+
+### Number of respondents
+
+When the number of respondents varies across questions (in presence of
+missing values, or when not all questions are asked to everyone), it can
+be appended to the question labels with `append_n_to_question`.
+
+``` r
+
+gglikert(df, append_n_to_question = "unweighted")
+```
+
+![](gglikert_files/figure-html/unnamed-chunk-14-1.png)
+
+With `append_n_to_question = "weighted"`, the sum of the weights is used
+instead (see the *Weighted data* section). This argument is also
+available in
+[`gglikert_data()`](https://larmarange.github.io/ggstats/dev/reference/gglikert.md).
+
+Note that the number of respondents is computed over the whole dataset:
+with facets, the same value is displayed in every panel.
+
 ### Totals on each side
 
 By default, totals are added on each side of the plot. In case of an
@@ -181,7 +234,7 @@ gglikert(
 )
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-11-1.png)
+![](gglikert_files/figure-html/unnamed-chunk-15-1.png)
 
 Totals could be customized.
 
@@ -197,7 +250,7 @@ gglikert(
 )
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-12-1.png)
+![](gglikert_files/figure-html/unnamed-chunk-16-1.png)
 
 Or removed.
 
@@ -206,7 +259,7 @@ Or removed.
 gglikert(df, add_totals = FALSE)
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-13-1.png)
+![](gglikert_files/figure-html/unnamed-chunk-17-1.png)
 
 ## Variable labels
 
@@ -229,7 +282,7 @@ if (require(labelled)) {
 gglikert(df)
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-14-1.png)
+![](gglikert_files/figure-html/unnamed-chunk-18-1.png)
 
 You can also provide custom variable labels with `variable_labels`.
 
@@ -244,7 +297,7 @@ gglikert(
 )
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-15-1.png)
+![](gglikert_files/figure-html/unnamed-chunk-19-1.png)
 
 You can control how variable labels are wrapped with `y_label_wrap`.
 
@@ -253,14 +306,14 @@ You can control how variable labels are wrapped with `y_label_wrap`.
 gglikert(df, y_label_wrap = 20)
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-16-1.png)
+![](gglikert_files/figure-html/unnamed-chunk-20-1.png)
 
 ``` r
 
 gglikert(df, y_label_wrap = 200)
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-16-2.png)
+![](gglikert_files/figure-html/unnamed-chunk-20-2.png)
 
 ## Custom center
 
@@ -280,56 +333,56 @@ quarter of the third negatively.
 gglikert(df, cutoff = 0)
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-17-1.png)
+![](gglikert_files/figure-html/unnamed-chunk-21-1.png)
 
 ``` r
 
 gglikert(df, cutoff = 1)
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-17-2.png)
+![](gglikert_files/figure-html/unnamed-chunk-21-2.png)
 
 ``` r
 
 gglikert(df, cutoff = 1.25)
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-17-3.png)
+![](gglikert_files/figure-html/unnamed-chunk-21-3.png)
 
 ``` r
 
 gglikert(df, cutoff = 1.75)
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-17-4.png)
+![](gglikert_files/figure-html/unnamed-chunk-21-4.png)
 
 ``` r
 
 gglikert(df, cutoff = 2)
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-17-5.png)
+![](gglikert_files/figure-html/unnamed-chunk-21-5.png)
 
 ``` r
 
 gglikert(df, cutoff = NULL)
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-17-6.png)
+![](gglikert_files/figure-html/unnamed-chunk-21-6.png)
 
 ``` r
 
 gglikert(df, cutoff = 4)
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-17-7.png)
+![](gglikert_files/figure-html/unnamed-chunk-21-7.png)
 
 ``` r
 
 gglikert(df, cutoff = 5)
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-17-8.png)
+![](gglikert_files/figure-html/unnamed-chunk-21-8.png)
 
 ## Symmetric x-axis
 
@@ -340,14 +393,14 @@ Simply specify `symmetric = TRUE`.
 gglikert(df, cutoff = 1)
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-18-1.png)
+![](gglikert_files/figure-html/unnamed-chunk-22-1.png)
 
 ``` r
 
 gglikert(df, cutoff = 1, symmetric = TRUE)
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-18-2.png)
+![](gglikert_files/figure-html/unnamed-chunk-22-2.png)
 
 ## Removing certain values
 
@@ -359,7 +412,7 @@ be displayed.
 gglikert(df_dk)
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-19-1.png)
+![](gglikert_files/figure-html/unnamed-chunk-23-1.png)
 
 A first option could be to convert the don’t knows into `NA`. In such
 case, the proportions will be computed on non missing.
@@ -371,7 +424,7 @@ df_dk |>
   gglikert()
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-20-1.png)
+![](gglikert_files/figure-html/unnamed-chunk-24-1.png)
 
 Or, you could use `exclude_fill_values` to not display specific values,
 but still counting them in the denominator for computing proportions.
@@ -381,7 +434,7 @@ but still counting them in the denominator for computing proportions.
 df_dk |> gglikert(exclude_fill_values = "Don't know")
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-21-1.png)
+![](gglikert_files/figure-html/unnamed-chunk-25-1.png)
 
 A final alternative consist to display such values on a side plot, which
 could be achieved with
@@ -393,7 +446,7 @@ could be achieved with
 df_dk |> gglikert_side(side_values = "Don't know")
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-22-1.png)
+![](gglikert_files/figure-html/unnamed-chunk-26-1.png)
 
 You can even pass several values on the side.
 
@@ -406,7 +459,7 @@ df_dk |>
   )
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-23-1.png)
+![](gglikert_files/figure-html/unnamed-chunk-27-1.png)
 
 ## Facets
 
@@ -425,7 +478,7 @@ gglikert(df_group,
 )
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-24-1.png)
+![](gglikert_files/figure-html/unnamed-chunk-28-1.png)
 
 ``` r
 
@@ -436,7 +489,7 @@ gglikert(df_group,
 )
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-24-2.png)
+![](gglikert_files/figure-html/unnamed-chunk-28-2.png)
 
 ``` r
 
@@ -452,7 +505,7 @@ gglikert(df_group,
   )
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-24-3.png)
+![](gglikert_files/figure-html/unnamed-chunk-28-3.png)
 
 To compare answers by subgroup, you can alternatively map `.question` to
 facets, and define a grouping variable for `y`.
@@ -468,7 +521,7 @@ gglikert(df_group,
 )
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-25-1.png)
+![](gglikert_files/figure-html/unnamed-chunk-29-1.png)
 
 ## Stacked plot
 
@@ -480,7 +533,7 @@ For a more classical stacked bar plot, you can use
 gglikert_stacked(df)
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-26-1.png)
+![](gglikert_files/figure-html/unnamed-chunk-30-1.png)
 
 ``` r
 
@@ -493,7 +546,7 @@ gglikert_stacked(
 )
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-26-2.png)
+![](gglikert_files/figure-html/unnamed-chunk-30-2.png)
 
 ``` r
 
@@ -509,7 +562,17 @@ gglikert_stacked(
   )
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-26-3.png)
+![](gglikert_files/figure-html/unnamed-chunk-30-3.png)
+
+[`gglikert_stacked()`](https://larmarange.github.io/ggstats/dev/reference/gglikert.md)
+also accepts a `labels_type` argument (see above).
+
+``` r
+
+gglikert_stacked(df, labels_type = "ratio")
+```
+
+![](gglikert_files/figure-html/unnamed-chunk-31-1.png)
 
 ## Long format dataset
 
@@ -545,7 +608,7 @@ ggplot(gglikert_data(df)) +
   geom_bar(position = "fill")
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-28-1.png)
+![](gglikert_files/figure-html/unnamed-chunk-33-1.png)
 
 ## Weighted data
 
@@ -563,7 +626,7 @@ df$sampling_weights <- runif(nrow(df))
 gglikert(df, q1:q4, weights = sampling_weights)
 ```
 
-![](gglikert_files/figure-html/unnamed-chunk-29-1.png)
+![](gglikert_files/figure-html/unnamed-chunk-34-1.png)
 
 ## See also
 

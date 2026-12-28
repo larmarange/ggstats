@@ -2,6 +2,28 @@
 
 ## ggstats (development version)
 
+**Improvements**
+
+- new arguments `labels_type` and `totals_type` (`"prop"`, `"count"` or
+  `"ratio"`) for
+  [`gglikert()`](https://larmarange.github.io/ggstats/dev/reference/gglikert.md),
+  [`gglikert_stacked()`](https://larmarange.github.io/ggstats/dev/reference/gglikert.md)
+  and
+  [`gglikert_side()`](https://larmarange.github.io/ggstats/dev/reference/gglikert.md):
+  labels and totals can now display counts or ratios (e.g. `45/150`)
+  instead of proportions
+  ([\#133](https://github.com/larmarange/ggstats/issues/133))
+- new argument `append_n_to_question` (`"none"`, `"unweighted"` or
+  `"weighted"`) for
+  [`gglikert()`](https://larmarange.github.io/ggstats/dev/reference/gglikert.md),
+  [`gglikert_stacked()`](https://larmarange.github.io/ggstats/dev/reference/gglikert.md),
+  [`gglikert_side()`](https://larmarange.github.io/ggstats/dev/reference/gglikert.md)
+  and
+  [`gglikert_data()`](https://larmarange.github.io/ggstats/dev/reference/gglikert.md):
+  the number of respondents can now be appended to the question labels,
+  e.g. `"q1 (n = 45)"`
+  ([\#131](https://github.com/larmarange/ggstats/issues/131))
+
 **Bug fix**
 
 - [`weighted.quantile()`](https://larmarange.github.io/ggstats/dev/reference/weighted.median.md)

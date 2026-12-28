@@ -26,9 +26,8 @@ label_percent_abs(..., hide_below = NULL)
 
 ## Value
 
-A "labelling" function, , i.e. a function that takes a vector and
-returns a character vector of same length giving a label for each input
-value.
+A "labelling" function, i.e. a function that takes a vector and returns
+a character vector of same length giving a label for each input value.
 
 ## See also
 

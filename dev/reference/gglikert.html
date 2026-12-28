@@ -67,13 +67,16 @@ bar plot.</p>
 <span>  exclude_fill_values <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  cutoff <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  data_fun <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  append_n_to_question <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"none"</span>, <span class="st">"unweighted"</span>, <span class="st">"weighted"</span><span class="op">)</span>,</span>
 <span>  add_labels <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  labels_type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"prop"</span>, <span class="st">"count"</span>, <span class="st">"ratio"</span><span class="op">)</span>,</span>
 <span>  labels_size <span class="op">=</span> <span class="fl">3.5</span>,</span>
 <span>  labels_color <span class="op">=</span> <span class="st">"auto"</span>,</span>
 <span>  labels_accuracy <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  labels_suffix <span class="op">=</span> <span class="st">"%"</span>,</span>
 <span>  labels_hide_below <span class="op">=</span> <span class="fl">0.05</span>,</span>
 <span>  add_totals <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  totals_type <span class="op">=</span> <span class="va">labels_type</span>,</span>
 <span>  totals_size <span class="op">=</span> <span class="va">labels_size</span>,</span>
 <span>  totals_color <span class="op">=</span> <span class="st">"black"</span>,</span>
 <span>  totals_accuracy <span class="op">=</span> <span class="va">labels_accuracy</span>,</span>
@@ -102,7 +105,8 @@ bar plot.</p>
 <span>  factor_to_sort <span class="op">=</span> <span class="st">".question"</span>,</span>
 <span>  exclude_fill_values <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  cutoff <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  data_fun <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  data_fun <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  append_n_to_question <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"none"</span>, <span class="st">"unweighted"</span>, <span class="st">"weighted"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">gglikert_stacked</span><span class="op">(</span></span>
@@ -116,7 +120,9 @@ bar plot.</p>
 <span>  sort_prop_include_center <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  factor_to_sort <span class="op">=</span> <span class="st">".question"</span>,</span>
 <span>  data_fun <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  append_n_to_question <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"none"</span>, <span class="st">"unweighted"</span>, <span class="st">"weighted"</span><span class="op">)</span>,</span>
 <span>  add_labels <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  labels_type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"prop"</span>, <span class="st">"count"</span>, <span class="st">"ratio"</span><span class="op">)</span>,</span>
 <span>  labels_size <span class="op">=</span> <span class="fl">3.5</span>,</span>
 <span>  labels_color <span class="op">=</span> <span class="st">"auto"</span>,</span>
 <span>  labels_accuracy <span class="op">=</span> <span class="fl">1</span>,</span>
@@ -142,13 +148,16 @@ bar plot.</p>
 <span>  factor_to_sort <span class="op">=</span> <span class="st">".question"</span>,</span>
 <span>  cutoff <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  data_fun <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  append_n_to_question <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"none"</span>, <span class="st">"unweighted"</span>, <span class="st">"weighted"</span><span class="op">)</span>,</span>
 <span>  add_labels <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  labels_type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"prop"</span>, <span class="st">"count"</span>, <span class="st">"ratio"</span><span class="op">)</span>,</span>
 <span>  labels_size <span class="op">=</span> <span class="fl">3.5</span>,</span>
 <span>  labels_color <span class="op">=</span> <span class="st">"auto"</span>,</span>
 <span>  labels_accuracy <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  labels_suffix <span class="op">=</span> <span class="st">"%"</span>,</span>
 <span>  labels_hide_below <span class="op">=</span> <span class="fl">0.05</span>,</span>
 <span>  add_totals <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  totals_type <span class="op">=</span> <span class="va">labels_type</span>,</span>
 <span>  totals_size <span class="op">=</span> <span class="va">labels_size</span>,</span>
 <span>  totals_color <span class="op">=</span> <span class="st">"black"</span>,</span>
 <span>  totals_accuracy <span class="op">=</span> <span class="va">labels_accuracy</span>,</span>
@@ -246,8 +255,25 @@ by 2, i.e. it will be centered.</p></dd>
 generated dataset at the end of <code>gglikert_data()</code></p></dd>
 
 
+<dt id="arg-append-n-to-question">append_n_to_question<a class="anchor" aria-label="anchor" href="#arg-append-n-to-question"></a></dt>
+<dd><p>append the number of respondents to the
+question labels, e.g. <code>"q1 (n = 45)"</code>: <code>"unweighted"</code> counts the
+non-missing answers, <code>"weighted"</code> sums their weights; <code>"none"</code> (the
+default) does not append anything. The number of respondents is computed
+over the whole dataset, i.e. the same value is displayed in every facet
+panel. The labels are modified at the very end of <code>gglikert_data()</code>,
+after <code>data_fun</code>.</p></dd>
+
+
 <dt id="arg-add-labels">add_labels<a class="anchor" aria-label="anchor" href="#arg-add-labels"></a></dt>
 <dd><p>should percentage labels be added to the plot?</p></dd>
+
+
+<dt id="arg-labels-type">labels_type<a class="anchor" aria-label="anchor" href="#arg-labels-type"></a></dt>
+<dd><p>what to display in the labels: proportions (<code>"prop"</code>,
+the default), weighted counts (<code>"count"</code>), or the ratio <code>count/denominator</code>
+(<code>"ratio"</code>, e.g. <code>"45/150"</code>)? Note that bars are always displayed as
+proportions, and the x axis is not affected by this argument.</p></dd>
 
 
 <dt id="arg-labels-size">labels_size<a class="anchor" aria-label="anchor" href="#arg-labels-size"></a></dt>
@@ -261,23 +287,29 @@ generated dataset at the end of <code>gglikert_data()</code></p></dd>
 
 <dt id="arg-labels-accuracy">labels_accuracy<a class="anchor" aria-label="anchor" href="#arg-labels-accuracy"></a></dt>
 <dd><p>accuracy of the percentages, see
-<code><a href="https://scales.r-lib.org/reference/label_percent.html" class="external-link">scales::label_percent()</a></code></p></dd>
+<code><a href="https://scales.r-lib.org/reference/label_percent.html" class="external-link">scales::label_percent()</a></code> (only used when <code>labels_type = "prop"</code>)</p></dd>
 
 
 <dt id="arg-labels-suffix">labels_suffix<a class="anchor" aria-label="anchor" href="#arg-labels-suffix"></a></dt>
 <dd><p>text displayed after the percentages, see
-<code><a href="https://scales.r-lib.org/reference/label_percent.html" class="external-link">scales::label_percent()</a></code></p></dd>
+<code><a href="https://scales.r-lib.org/reference/label_percent.html" class="external-link">scales::label_percent()</a></code> (only used when <code>labels_type = "prop"</code>)</p></dd>
 
 
 <dt id="arg-labels-hide-below">labels_hide_below<a class="anchor" aria-label="anchor" href="#arg-labels-hide-below"></a></dt>
 <dd><p>if provided, values below will be masked, see
-<code><a href="label_number_abs.html">label_percent_abs()</a></code></p></dd>
+<code><a href="label_number_abs.html">label_percent_abs()</a></code>; applied to proportions when <code>labels_type = "prop"</code>,
+and to counts otherwise</p></dd>
 
 
 <dt id="arg-add-totals">add_totals<a class="anchor" aria-label="anchor" href="#arg-add-totals"></a></dt>
 <dd><p>should the total proportions of negative and positive
 answers be added to plot? You could also use <code>"left"</code> or <code>"right"</code> to display
 totals only on one side.</p></dd>
+
+
+<dt id="arg-totals-type">totals_type<a class="anchor" aria-label="anchor" href="#arg-totals-type"></a></dt>
+<dd><p>what to display in the totals (<code>"prop"</code>, <code>"count"</code> or
+<code>"ratio"</code>, see <code>labels_type</code>); defaults to <code>labels_type</code></p></dd>
 
 
 <dt id="arg-totals-size">totals_size<a class="anchor" aria-label="anchor" href="#arg-totals-size"></a></dt>
@@ -436,6 +468,21 @@ certain values (e.g. don't knows) on the side.</p>
 <span class="r-in"><span><span class="fu">gglikert</span><span class="op">(</span><span class="va">df</span>, add_totals <span class="op">=</span> <span class="cn">FALSE</span>, add_labels <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="gglikert-7.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Counts or ratios instead of proportions (labels and totals)</span></span></span>
+<span class="r-in"><span><span class="fu">gglikert</span><span class="op">(</span><span class="va">df</span>, labels_type <span class="op">=</span> <span class="st">"count"</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="gglikert-8.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="fu">gglikert</span><span class="op">(</span><span class="va">df</span>, labels_type <span class="op">=</span> <span class="st">"ratio"</span>, labels_size <span class="op">=</span> <span class="fl">2.5</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="gglikert-9.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="fu">gglikert</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="va">df</span>,</span></span>
+<span class="r-in"><span>  labels_type <span class="op">=</span> <span class="st">"count"</span>,</span></span>
+<span class="r-in"><span>  totals_type <span class="op">=</span> <span class="st">"ratio"</span>,</span></span>
+<span class="r-in"><span>  totals_include_center <span class="op">=</span> <span class="cn">TRUE</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="gglikert-10.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">gglikert</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="va">df</span>,</span></span>
 <span class="r-in"><span>  totals_include_center <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
@@ -448,10 +495,10 @@ certain values (e.g. don't knows) on the side.</p>
 <span class="r-in"><span>  labels_hide_below <span class="op">=</span> <span class="fl">.25</span>,</span></span>
 <span class="r-in"><span>  labels_suffix <span class="op">=</span> <span class="st">" %"</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="gglikert-8.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="gglikert-11.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">gglikert</span><span class="op">(</span><span class="va">df</span>, exclude_fill_values <span class="op">=</span> <span class="st">"Neither agree nor disagree"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="gglikert-9.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="gglikert-12.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">require</a></span><span class="op">(</span><span class="st"><a href="https://larmarange.github.io/labelled/" class="external-link">"labelled"</a></span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
 <span class="r-in"><span>  <span class="va">df</span> <span class="op">|&gt;</span></span></span>
@@ -468,20 +515,20 @@ certain values (e.g. don't knows) on the side.</p>
 <span class="r-in"><span>    <span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Loading required package: labelled</span>
-<span class="r-plt img"><img src="gglikert-10.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="gglikert-13.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Facets</span></span></span>
 <span class="r-in"><span><span class="va">df_group</span> <span class="op">&lt;-</span> <span class="va">df</span></span></span>
 <span class="r-in"><span><span class="va">df_group</span><span class="op">$</span><span class="va">group</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span><span class="op">)</span>, <span class="fl">150</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">gglikert</span><span class="op">(</span><span class="va">df_group</span>, <span class="va">q1</span><span class="op">:</span><span class="va">q6</span>, facet_rows <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">group</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="gglikert-11.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="gglikert-14.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">gglikert</span><span class="op">(</span><span class="va">df_group</span>, <span class="va">q1</span><span class="op">:</span><span class="va">q6</span>, facet_cols <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">group</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="gglikert-12.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="gglikert-15.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">gglikert</span><span class="op">(</span><span class="va">df_group</span>, <span class="va">q1</span><span class="op">:</span><span class="va">q6</span>, y <span class="op">=</span> <span class="st">"group"</span>, facet_rows <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">.question</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="gglikert-13.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="gglikert-16.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Custom function to be applied on data</span></span></span>
 <span class="r-in"><span><span class="va">f</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="op">{</span></span></span>
@@ -489,39 +536,46 @@ certain values (e.g. don't knows) on the side.</p>
 <span class="r-in"><span>  <span class="va">d</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-in"><span><span class="fu">gglikert</span><span class="op">(</span><span class="va">df</span>, include <span class="op">=</span> <span class="va">q1</span><span class="op">:</span><span class="va">q6</span>, data_fun <span class="op">=</span> <span class="va">f</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="gglikert-14.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="gglikert-17.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Append the number of respondents to the question labels</span></span></span>
+<span class="r-in"><span><span class="fu">gglikert</span><span class="op">(</span><span class="va">df</span>, append_n_to_question <span class="op">=</span> <span class="st">"unweighted"</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="gglikert-18.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Custom center</span></span></span>
 <span class="r-in"><span><span class="fu">gglikert</span><span class="op">(</span><span class="va">df</span>, cutoff <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="gglikert-15.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="gglikert-19.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">gglikert</span><span class="op">(</span><span class="va">df</span>, cutoff <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="gglikert-16.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="gglikert-20.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">gglikert</span><span class="op">(</span><span class="va">df</span>, cutoff <span class="op">=</span> <span class="fl">1</span>, symmetric <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="gglikert-17.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="gglikert-21.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span><span class="fu">gglikert_stacked</span><span class="op">(</span><span class="va">df</span>, <span class="va">q1</span><span class="op">:</span><span class="va">q6</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="gglikert-18.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="gglikert-22.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">gglikert_stacked</span><span class="op">(</span><span class="va">df</span>, <span class="va">q1</span><span class="op">:</span><span class="va">q6</span>, add_median_line <span class="op">=</span> <span class="cn">TRUE</span>, sort <span class="op">=</span> <span class="st">"asc"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="gglikert-19.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="gglikert-23.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="fu">gglikert_stacked</span><span class="op">(</span><span class="va">df</span>, <span class="va">q1</span><span class="op">:</span><span class="va">q6</span>, labels_type <span class="op">=</span> <span class="st">"ratio"</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="gglikert-24.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="fu">gglikert_stacked</span><span class="op">(</span><span class="va">df_group</span>, <span class="va">q1</span><span class="op">:</span><span class="va">q6</span>, y <span class="op">=</span> <span class="st">"group"</span>, add_median_line <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_grid.html" class="external-link">facet_grid</a></span><span class="op">(</span>rows <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">.question</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="gglikert-20.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="gglikert-25.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span><span class="fu">gglikert_side</span><span class="op">(</span><span class="va">df</span>, side_values <span class="op">=</span> <span class="st">"Neither agree nor disagree"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="gglikert-21.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="gglikert-26.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">gglikert_side</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="va">df</span>,</span></span>
 <span class="r-in"><span>  side_values <span class="op">=</span> <span class="st">"Neither agree nor disagree"</span>,</span></span>
 <span class="r-in"><span>  coord_ratio <span class="op">=</span> <span class="fl">1</span><span class="op">/</span><span class="fl">3</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="gglikert-22.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="gglikert-27.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">gglikert_side</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="va">df</span>,</span></span>
@@ -529,7 +583,14 @@ certain values (e.g. don't knows) on the side.</p>
 <span class="r-in"><span>  cutoff <span class="op">=</span> <span class="fl">0</span>,</span></span>
 <span class="r-in"><span>  add_totals <span class="op">=</span> <span class="cn">FALSE</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="gglikert-23.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="gglikert-28.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="fu">gglikert_side</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="va">df</span>,</span></span>
+<span class="r-in"><span>  side_values <span class="op">=</span> <span class="st">"Neither agree nor disagree"</span>,</span></span>
+<span class="r-in"><span>  labels_type <span class="op">=</span> <span class="st">"ratio"</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="gglikert-29.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
