@@ -37,8 +37,8 @@ aesthetics at the same time, via \code{aesthetics = c("colour", "fill")}.}
 }
 \description{
 This scale is similar to other diverging discrete colour scales, but allows
-to change the "center" of the scale using \code{cutoff} argument, as used by
-\code{\link[=position_likert]{position_likert()}}.
+you to change the "center" of the scale using the \code{cutoff} argument, as used
+by \code{\link[=position_likert]{position_likert()}}.
 }
 \examples{
 library(ggplot2)

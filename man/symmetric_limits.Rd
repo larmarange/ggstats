@@ -19,9 +19,9 @@ such that the absolute value of upper and lower limits is the same.
 }
 \description{
 Expand scale limits to make them symmetric around zero.
-Can be passed as argument to parameter \code{limits} of continuous scales from
-packages \code{{ggplot2}} or \code{{scales}}. Can be also used to obtain an enclosing
-symmetric range for numeric vectors.
+Can be passed as an argument to the parameter \code{limits} of continuous scales
+from packages \code{{ggplot2}} or \code{{scales}}. Can also be used to obtain an
+enclosing symmetric range for numeric vectors.
 }
 \examples{
 library(ggplot2)

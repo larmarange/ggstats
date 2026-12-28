@@ -150,7 +150,7 @@ ggplot(d) +
   scale_size_area(max_size = 20)
 
 \donttest{
-# custom shape and fill colour based on phi coeffients
+# custom shape and fill colour based on phi coefficients
 ggplot(d) +
   aes(
     x = Class, y = Survived, weight = Freq,

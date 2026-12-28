@@ -5,7 +5,7 @@
 \alias{position_diverging}
 \alias{PositionLikert}
 \alias{PositionDiverging}
-\title{Stack objects on top of each another and center them around 0}
+\title{Stack objects on top of each other and center them around 0}
 \usage{
 position_likert(
   vjust = 1,
@@ -36,9 +36,9 @@ account for computing proportions)}
 
 \item{cutoff}{number of categories to be displayed negatively (i.e. on the
 left of the x axis or the bottom of the y axis), could be a decimal value:
-\code{2} to display negatively the two first categories, \code{2.5} to display
-negatively the two first categories and half of the third, \code{2.2} to display
-negatively the two first categories and a fifth of the third (see examples).
+\code{2} to display the first two categories negatively, \code{2.5} to display
+the first two categories and half of the third negatively, \code{2.2} to display
+the first two categories and a fifth of the third negatively (see examples).
 By default (\code{NULL}), it will be equal to the number of categories divided
 by 2, i.e. it will be centered.}
 }
@@ -112,7 +112,7 @@ d <- diamonds
 d <- d[!(d$cut == "Premium" & d$clarity == "I1"), ]
 d <- d[!(d$cut \%in\% c("Fair", "Good") & d$clarity == "SI2"), ]
 
-# by default, the two lowest bar are not properly centered
+# by default, the two lowest bars are not properly centered
 ggplot(d) +
   aes(y = clarity, fill = cut) +
   geom_bar(position = "likert") +

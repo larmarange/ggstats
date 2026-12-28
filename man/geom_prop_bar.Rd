@@ -79,7 +79,7 @@ be completed for unobserved values (see example).}
 
 \item{default_by}{If the \strong{by} aesthetic is not available, name of another
 aesthetic that will be used to determine the denominators (e.g. \code{"fill"}),
-or \code{NULL} or \code{"total"} to compute proportions of the total. To be noted,
+or \code{NULL} or \code{"total"} to compute proportions of the total. Note that,
 \code{default_by = "x"} works both for vertical and horizontal bars.}
 }
 \description{
