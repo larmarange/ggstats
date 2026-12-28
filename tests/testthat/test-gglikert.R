@@ -911,16 +911,21 @@ test_that("gglikert_data() append_n_to_question works", {
   )
 
   # unweighted: number of non-missing answers
+  d <- gglikert_data(df, include = q1:q3, append_n_to_question = "unweighted")
   expect_equal(
-    levels(gglikert_data(df, include = q1:q3,
-      append_n_to_question = "unweighted")$.question),
+    levels(d$.question),
     c("q1 (n = 6)", "q2 (n = 6)", "q3 (n = 0)")
   )
 
   # weighted: sum of the weights of non-missing answers
+  d <- gglikert_data(
+    df,
+    include = q1:q3,
+    weights = w,
+    append_n_to_question = "weighted"
+  )
   expect_equal(
-    levels(gglikert_data(df, include = q1:q3, weights = w,
-      append_n_to_question = "weighted")$.question),
+    levels(d$.question),
     c("q1 (n = 7)", "q2 (n = 7)", "q3 (n = 0)")
   )
 
@@ -931,8 +936,12 @@ test_that("gglikert_data() append_n_to_question works", {
     d
   }
   expect_no_warning(
-    d <- gglikert_data(df, include = q1:q3, data_fun = f,
-      append_n_to_question = "unweighted")
+    d <- gglikert_data(
+      df,
+      include = q1:q3,
+      data_fun = f,
+      append_n_to_question = "unweighted"
+    )
   )
   expect_equal(
     levels(d$.question),
@@ -944,9 +953,14 @@ test_that("gglikert_data() append_n_to_question works", {
     d$.question <- forcats::fct_expand(d$.question, "qX")
     d
   }
+  d <- gglikert_data(
+    df,
+    include = q1:q2,
+    data_fun = f2,
+    append_n_to_question = "unweighted"
+  )
   expect_equal(
-    levels(gglikert_data(df, include = q1:q2, data_fun = f2,
-      append_n_to_question = "unweighted")$.question),
+    levels(d$.question),
     c("q1 (n = 6)", "q2 (n = 6)", "qX")
   )
 
@@ -976,7 +990,7 @@ test_that("gglikert*() forward append_n_to_question", {
     c("q2", "q1")
   )
 
-  # gglikert_stacked()
+  # for gglikert_stacked()
   expect_equal(
     levels(
       gglikert_stacked(df, append_n_to_question = "unweighted")$data$.question
@@ -1002,11 +1016,14 @@ test_that("gglikert*() forward append_n_to_question", {
   # weighted
   dfw <- df
   dfw$w <- c(1.5, 1.5, 1, 1, 1, 1)
+  p <- gglikert(
+    dfw,
+    include = q1:q2,
+    weights = w,
+    append_n_to_question = "weighted"
+  )
   expect_equal(
-    levels(
-      gglikert(dfw, include = q1:q2, weights = w,
-        append_n_to_question = "weighted")$data$.question
-    ),
+    levels(p$data$.question),
     c("q2 (n = 7)", "q1 (n = 7)")
   )
 
