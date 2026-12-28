@@ -221,7 +221,7 @@ ggplot(d) +
 
 
 # \donttest{
-# custom shape and fill colour based on phi coeffients
+# custom shape and fill colour based on phi coefficients
 ggplot(d) +
   aes(
     x = Class, y = Survived, weight = Freq,

@@ -189,7 +189,7 @@ accepts <a href="https://dplyr.tidyverse.org/reference/select.html" class="exter
 
 <dt id="arg-y">y<a class="anchor" aria-label="anchor" href="#arg-y"></a></dt>
 <dd><p>name of the variable to be plotted on <code>y</code> axis (relevant when
-<code>.question</code> is mapped to "facets, see examples),
+<code>.question</code> is mapped to "facets"; see examples),
 accepts <a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">tidy-select</a> syntax</p></dd>
 
 
@@ -207,9 +207,9 @@ to the answers (see <code>sort_method</code>)? One of "none" (default), "ascendi
 <dt id="arg-sort-method">sort_method<a class="anchor" aria-label="anchor" href="#arg-sort-method"></a></dt>
 <dd><p>method used to sort the variables: <code>"prop"</code> sort according
 to the proportion of answers higher than the centered level, <code>"prop_lower"</code>
-according to the proportion lower than the centered level,  <code>"mean"</code>
-considers answer as a score and sort according to the mean score, <code>"median"</code>
-used the median and the majority judgment rule for tie-breaking.</p></dd>
+according to the proportion lower than the centered level, <code>"mean"</code>
+considers the answer as a score and sorts according to the mean score,
+<code>"median"</code> uses the median and the majority judgment rule for tie-breaking.</p></dd>
 
 
 <dt id="arg-sort-prop-include-center">sort_prop_include_center<a class="anchor" aria-label="anchor" href="#arg-sort-prop-include-center"></a></dt>
@@ -234,9 +234,9 @@ see <code><a href="position_likert.html">position_likert()</a></code></p></dd>
 <dt id="arg-cutoff">cutoff<a class="anchor" aria-label="anchor" href="#arg-cutoff"></a></dt>
 <dd><p>number of categories to be displayed negatively (i.e. on the
 left of the x axis or the bottom of the y axis), could be a decimal value:
-<code>2</code> to display negatively the two first categories, <code>2.5</code> to display
-negatively the two first categories and half of the third, <code>2.2</code> to display
-negatively the two first categories and a fifth of the third (see examples).
+<code>2</code> to display the first two categories negatively, <code>2.5</code> to display
+the first two categories and half of the third negatively, <code>2.2</code> to display
+the first two categories and a fifth of the third negatively (see examples).
 By default (<code>NULL</code>), it will be equal to the number of categories divided
 by 2, i.e. it will be centered.</p></dd>
 
@@ -276,7 +276,7 @@ generated dataset at the end of <code>gglikert_data()</code></p></dd>
 
 <dt id="arg-add-totals">add_totals<a class="anchor" aria-label="anchor" href="#arg-add-totals"></a></dt>
 <dd><p>should the total proportions of negative and positive
-answers be added to plot? You could also use <code>"left'</code> or <code>"right"</code> to display
+answers be added to plot? You could also use <code>"left"</code> or <code>"right"</code> to display
 totals only on one side.</p></dd>
 
 
@@ -369,9 +369,9 @@ see <code><a href="https://ggplot2.tidyverse.org/reference/position_stack.html" 
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>You could use <code>gglikert_data()</code> to just produce the dataset to be plotted.</p>
 <p>If variable labels have been defined (see <code><a href="https://larmarange.github.io/labelled/reference/var_label.html" class="external-link">labelled::var_label()</a></code>), they will
-be considered. You can also pass custom variables labels with the
+be considered. You can also pass custom variable labels with the
 <code>variable_labels</code> argument.</p>
-<p><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" class="external-link"><img src="figures/lifecycle-experimental.svg" alt="[Experimental]"></a> <code>gglikert_side()</code> allows to display
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" class="external-link"><img src="figures/lifecycle-experimental.svg" alt="[Experimental]"></a> <code>gglikert_side()</code> allows you to display
 certain values (e.g. don't knows) on the side.</p>
     </div>
     <div class="section level2">

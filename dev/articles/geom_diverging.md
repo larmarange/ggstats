@@ -81,10 +81,10 @@ positively. If you have an odd number of categories, half of the central
 category will be displayed negatively and half positively.
 
 The “center” could be changed with the `cutoff` argument, representing
-the number of categories to be displayed negatively: `2` to display
-negatively the two first categories, `2.5` to display negatively the two
-first categories and half of the third, `2.2` to display negatively the
-two first categories and a fifth of the third.
+the number of categories to be displayed negatively: `2` to display the
+first two categories negatively, `2.5` to display the first two
+categories and half of the third negatively, `2.2` to display the first
+two categories and a fifth of the third negatively.
 
 ``` r
 

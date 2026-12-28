@@ -255,7 +255,7 @@ diamonds |>
 
 - [`position_likert()`](https://larmarange.github.io/ggstats/dev/reference/position_likert.md)
   [`position_diverging()`](https://larmarange.github.io/ggstats/dev/reference/position_likert.md)
-  : Stack objects on top of each another and center them around 0
+  : Stack objects on top of each other and center them around 0
 
 ## Additional scales for `ggplot2`
 

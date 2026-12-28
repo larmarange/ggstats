@@ -32,7 +32,7 @@ A `ggplot2` plot.
 ## Details
 
 Graphs will be correct as long as only weights are required to compute
-the graph. However, statistic or geometry requiring correct variance
+the graph. However, statistics or geometries requiring correct variance
 computation (like
 [`ggplot2::geom_smooth()`](https://ggplot2.tidyverse.org/reference/geom_smooth.html))
 will be statistically incorrect.

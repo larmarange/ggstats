@@ -163,7 +163,7 @@ ggcoef_multinom(
 
 - significance:
 
-  level (between 0 and 1) below which a coefficient is consider to be
+  level (between 0 and 1) below which a coefficient is considered to be
   significantly different from 0 (or 1 if `exponentiate = TRUE`), `NULL`
   for not highlighting such coefficients
 

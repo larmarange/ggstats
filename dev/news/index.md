@@ -2,6 +2,28 @@
 
 ## ggstats (development version)
 
+**Bug fix**
+
+- [`weighted.quantile()`](https://larmarange.github.io/ggstats/dev/reference/weighted.median.md)
+  with `type = 2` now gives the same results as
+  [`stats::quantile()`](https://rdrr.io/r/stats/quantile.html) for equal
+  weights: the two surrounding values are averaged only at an exact
+  cumulative weight boundary
+  ([\#135](https://github.com/larmarange/ggstats/issues/135))
+- observations with a zero weight are now ignored in
+  [`weighted.median()`](https://larmarange.github.io/ggstats/dev/reference/weighted.median.md)
+  and
+  [`weighted.quantile()`](https://larmarange.github.io/ggstats/dev/reference/weighted.median.md)
+  ([\#136](https://github.com/larmarange/ggstats/issues/136))
+- fixed the `dodged` argument being overwritten when passed to
+  [`ggcoef_dodged()`](https://larmarange.github.io/ggstats/dev/reference/ggcoef_model.md)
+  or
+  [`ggcoef_compare()`](https://larmarange.github.io/ggstats/dev/reference/ggcoef_model.md)
+  through `...`
+- [`ggcoef_multinom()`](https://larmarange.github.io/ggstats/dev/reference/ggcoef_multicomponents.md)
+  now mentions itself in its deprecation message instead of
+  [`ggcoef_multicomponents()`](https://larmarange.github.io/ggstats/dev/reference/ggcoef_multicomponents.md)
+
 ## ggstats 0.14.0
 
 CRAN release: 2026-09-02

@@ -271,8 +271,8 @@ negatively and half positively.
 
 It is possible to control where to center the graph, using the `cutoff`
 argument, representing the number of categories to be displayed
-negatively: `2` to display the two first categories negatively and the
-others positively; `2.25` to display the two first categories and a
+negatively: `2` to display the first two categories negatively and the
+others positively; `2.25` to display the first two categories and a
 quarter of the third negatively.
 
 ``` r
@@ -554,7 +554,8 @@ ggplot(gglikert_data(df)) +
 [`gglikert_side()`](https://larmarange.github.io/ggstats/dev/reference/gglikert.md)
 and
 [`gglikert_data()`](https://larmarange.github.io/ggstats/dev/reference/gglikert.md)
-accepts a `weights` argument, allowing to specify statistical weights.
+accept a `weights` argument, allowing you to specify statistical
+weights.
 
 ``` r
 

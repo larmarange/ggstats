@@ -143,7 +143,7 @@ gglikert_side(
 - y:
 
   name of the variable to be plotted on `y` axis (relevant when
-  `.question` is mapped to "facets, see examples), accepts
+  `.question` is mapped to "facets"; see examples), accepts
   [tidy-select](https://dplyr.tidyverse.org/reference/select.html)
   syntax
 
@@ -162,8 +162,8 @@ gglikert_side(
   method used to sort the variables: `"prop"` sort according to the
   proportion of answers higher than the centered level, `"prop_lower"`
   according to the proportion lower than the centered level, `"mean"`
-  considers answer as a score and sort according to the mean score,
-  `"median"` used the median and the majority judgment rule for
+  considers the answer as a score and sorts according to the mean score,
+  `"median"` uses the median and the majority judgment rule for
   tie-breaking.
 
 - sort_prop_include_center:
@@ -190,9 +190,9 @@ gglikert_side(
 
   number of categories to be displayed negatively (i.e. on the left of
   the x axis or the bottom of the y axis), could be a decimal value: `2`
-  to display negatively the two first categories, `2.5` to display
-  negatively the two first categories and half of the third, `2.2` to
-  display negatively the two first categories and a fifth of the third
+  to display the first two categories negatively, `2.5` to display the
+  first two categories and half of the third negatively, `2.2` to
+  display the first two categories and a fifth of the third negatively
   (see examples). By default (`NULL`), it will be equal to the number of
   categories divided by 2, i.e. it will be centered.
 
@@ -233,7 +233,7 @@ gglikert_side(
 - add_totals:
 
   should the total proportions of negative and positive answers be added
-  to plot? You could also use `"left'` or `"right"` to display totals
+  to plot? You could also use `"left"` or `"right"` to display totals
   only on one side.
 
 - totals_size:
@@ -330,11 +330,11 @@ plotted.
 
 If variable labels have been defined (see
 [`labelled::var_label()`](https://larmarange.github.io/labelled/reference/var_label.html)),
-they will be considered. You can also pass custom variables labels with
+they will be considered. You can also pass custom variable labels with
 the `variable_labels` argument.
 
-**\[experimental\]** `gglikert_side()` allows to display certain values
-(e.g. don't knows) on the side.
+**\[experimental\]** `gglikert_side()` allows you to display certain
+values (e.g. don't knows) on the side.
 
 ## See also
 

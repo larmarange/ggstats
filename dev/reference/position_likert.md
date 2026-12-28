@@ -1,4 +1,4 @@
-# Stack objects on top of each another and center them around 0
+# Stack objects on top of each other and center them around 0
 
 `position_diverging()` stacks bars on top of each other and center them
 around zero (the same number of categories are displayed on each side).
@@ -46,9 +46,9 @@ position_diverging(
 
   number of categories to be displayed negatively (i.e. on the left of
   the x axis or the bottom of the y axis), could be a decimal value: `2`
-  to display negatively the two first categories, `2.5` to display
-  negatively the two first categories and half of the third, `2.2` to
-  display negatively the two first categories and a fifth of the third
+  to display the first two categories negatively, `2.5` to display the
+  first two categories and half of the third negatively, `2.2` to
+  display the first two categories and a fifth of the third negatively
   (see examples). By default (`NULL`), it will be equal to the number of
   categories divided by 2, i.e. it will be centered.
 
@@ -133,7 +133,7 @@ d <- diamonds
 d <- d[!(d$cut == "Premium" & d$clarity == "I1"), ]
 d <- d[!(d$cut %in% c("Fair", "Good") & d$clarity == "SI2"), ]
 
-# by default, the two lowest bar are not properly centered
+# by default, the two lowest bars are not properly centered
 ggplot(d) +
   aes(y = clarity, fill = cut) +
   geom_bar(position = "likert") +

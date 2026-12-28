@@ -9,9 +9,9 @@ library(ggplot2)
 [`stat_prop()`](https://larmarange.github.io/ggstats/dev/reference/stat_prop.md)
 is a variation of
 [`ggplot2::stat_count()`](https://ggplot2.tidyverse.org/reference/geom_bar.html)
-allowing to compute custom proportions according to the **by** aesthetic
-defining the denominator (i.e. all proportions for a same value of
-**by** will sum to 1). The **by** aesthetic should be a factor.
+allowing you to compute custom proportions according to the **by**
+aesthetic defining the denominator (i.e. all proportions for the same
+value of **by** will sum to 1). The **by** aesthetic should be a factor.
 Therefore,
 [`stat_prop()`](https://larmarange.github.io/ggstats/dev/reference/stat_prop.md)
 requires the **by** aesthetic and this **by** aesthetic should be a
@@ -181,7 +181,7 @@ could be used for quick and easy proportional bar plots. They use by
 default
 [`stat_prop()`](https://larmarange.github.io/ggstats/dev/reference/stat_prop.md)
 with relevant default values. For example, proportions are computed by
-**x** or **y** if the `by` aesthetic is not specified. It allows to
+**x** or **y** if the `by` aesthetic is not specified. It allows you to
 generate a quick proportional bar plot.
 
 ``` r

@@ -114,7 +114,7 @@ geom_prop_connector(
 
   If the **by** aesthetic is not available, name of another aesthetic
   that will be used to determine the denominators (e.g. `"fill"`), or
-  `NULL` or `"total"` to compute proportions of the total. To be noted,
+  `NULL` or `"total"` to compute proportions of the total. Note that,
   `default_by = "x"` works both for vertical and horizontal bars.
 
 ## See also

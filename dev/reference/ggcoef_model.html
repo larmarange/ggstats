@@ -363,7 +363,7 @@ List of additional parameter to pass to
 
 <dt id="arg-significance">significance<a class="anchor" aria-label="anchor" href="#arg-significance"></a></dt>
 <dd><p>level (between 0 and 1) below which a
-coefficient is consider to be significantly different from 0
+coefficient is considered to be significantly different from 0
 (or 1 if <code>exponentiate = TRUE</code>), <code>NULL</code> for not highlighting
 such coefficients</p></dd>
 
@@ -574,9 +574,9 @@ then pass your customized <code>tibble</code> to <code>ggcoef_plot()</code>.</p>
 <ul><li><p><code>ggcoef_table()</code>: a variation of <code>ggcoef_model()</code> adding a table
 with estimates, confidence intervals and p-values</p></li>
 <li><p><code>ggcoef_dodged()</code>: a dodged variation of <code>ggcoef_model()</code> for
-multi groups models</p></li>
+multi-group models</p></li>
 <li><p><code>ggcoef_faceted()</code>: a faceted variation of <code>ggcoef_model()</code> for
-multi groups models</p></li>
+multi-group models</p></li>
 <li><p><code>ggcoef_compare()</code>: designed for displaying several models on the same
 plot.</p></li>
 <li><p><code>ggcoef_plot()</code>: plot a tidy <code>tibble</code> of coefficients</p></li>
@@ -704,7 +704,7 @@ models.</p>
 <span class="r-in"><span>  <span class="va">mod_simple</span>,</span></span>
 <span class="r-in"><span>  variable_labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>    day <span class="op">=</span> <span class="st">"Week day"</span>,</span></span>
-<span class="r-in"><span>    time <span class="op">=</span> <span class="st">"Time (lunch or dinner ?)"</span>,</span></span>
+<span class="r-in"><span>    time <span class="op">=</span> <span class="st">"Time (lunch or dinner?)"</span>,</span></span>
 <span class="r-in"><span>    total_bill <span class="op">=</span> <span class="st">"Total of the bill"</span></span></span>
 <span class="r-in"><span>  <span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
@@ -714,7 +714,7 @@ models.</p>
 <span class="r-in"><span>  <span class="va">mod_simple</span>,</span></span>
 <span class="r-in"><span>  variable_labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>    day <span class="op">=</span> <span class="st">"Week day"</span>,</span></span>
-<span class="r-in"><span>    time <span class="op">=</span> <span class="st">"Time (lunch or dinner ?)"</span>,</span></span>
+<span class="r-in"><span>    time <span class="op">=</span> <span class="st">"Time (lunch or dinner?)"</span>,</span></span>
 <span class="r-in"><span>    total_bill <span class="op">=</span> <span class="st">"Total of the bill"</span></span></span>
 <span class="r-in"><span>  <span class="op">)</span>,</span></span>
 <span class="r-in"><span>  facet_labeller <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labellers.html" class="external-link">label_wrap_gen</a></span><span class="op">(</span><span class="fl">10</span><span class="op">)</span></span></span>
@@ -725,7 +725,7 @@ models.</p>
 <span class="r-in"><span><span class="fu">ggcoef_model</span><span class="op">(</span><span class="va">mod_simple</span>, facet_row <span class="op">=</span> <span class="cn">NULL</span>, colour_guide <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="ggcoef_model-18.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># works also with with polynomial terms</span></span></span>
+<span class="r-in"><span><span class="co"># works also with polynomial terms</span></span></span>
 <span class="r-in"><span><span class="va">mod_poly</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="va">tip</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/stats/poly.html" class="external-link">poly</a></span><span class="op">(</span><span class="va">total_bill</span>, <span class="fl">3</span><span class="op">)</span> <span class="op">+</span> <span class="va">day</span>,</span></span>
 <span class="r-in"><span>  data <span class="op">=</span> <span class="va">tips</span>,</span></span>

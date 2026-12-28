@@ -3,7 +3,7 @@
 `stat_prop()` is a variation of
 [`ggplot2::stat_count()`](https://ggplot2.tidyverse.org/reference/geom_bar.html)
 allowing to compute custom proportions according to the **by** aesthetic
-defining the denominator (i.e. all proportions for a same value of
+defining the denominator (i.e. all proportions for the same value of
 **by** will sum to 1). If the **by** aesthetic is not specified,
 denominators will be determined according to the `default_by` argument.
 
@@ -156,7 +156,7 @@ stat_prop(
 
   If the **by** aesthetic is not available, name of another aesthetic
   that will be used to determine the denominators (e.g. `"fill"`), or
-  `NULL` or `"total"` to compute proportions of the total. To be noted,
+  `NULL` or `"total"` to compute proportions of the total. Note that,
   `default_by = "x"` works both for vertical and horizontal bars.
 
 ## Value

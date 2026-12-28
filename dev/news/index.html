@@ -43,7 +43,16 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="ggstats-development-version">ggstats (development version)<a class="anchor" aria-label="anchor" href="#ggstats-development-version"></a></h2>
-</div>
+<p><strong>Bug fix</strong></p>
+<ul><li>
+<code><a href="../reference/weighted.median.html">weighted.quantile()</a></code> with <code>type = 2</code> now gives the same results as <code><a href="https://rdrr.io/r/stats/quantile.html" class="external-link">stats::quantile()</a></code> for equal weights: the two surrounding values are averaged only at an exact cumulative weight boundary (<a href="https://github.com/larmarange/ggstats/issues/135" class="external-link">#135</a>)</li>
+<li>observations with a zero weight are now ignored in <code><a href="../reference/weighted.median.html">weighted.median()</a></code> and <code><a href="../reference/weighted.median.html">weighted.quantile()</a></code> (<a href="https://github.com/larmarange/ggstats/issues/136" class="external-link">#136</a>)</li>
+<li>fixed the <code>dodged</code> argument being overwritten when passed to <code><a href="../reference/ggcoef_model.html">ggcoef_dodged()</a></code> or <code><a href="../reference/ggcoef_model.html">ggcoef_compare()</a></code> through <code>...</code>
+</li>
+<li>
+<code><a href="../reference/ggcoef_multicomponents.html">ggcoef_multinom()</a></code> now mentions itself in its deprecation message instead of <code><a href="../reference/ggcoef_multicomponents.html">ggcoef_multicomponents()</a></code>
+</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.14.0" id="ggstats-0140">ggstats 0.14.0<a class="anchor" aria-label="anchor" href="#ggstats-0140"></a></h2><p class="text-muted">CRAN release: 2026-09-02</p>
 <p><strong>Improvements</strong></p>

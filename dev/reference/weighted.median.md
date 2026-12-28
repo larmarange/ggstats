@@ -1,6 +1,6 @@
 # Weighted Median and Quantiles
 
-Compute the median or quantiles a set of numbers which have weights
+Compute the median or quantiles of a set of numbers which have weights
 associated with them.
 
 ## Usage
@@ -33,7 +33,8 @@ Baddeley in the `spatstat` package.
 - type:
 
   Integer specifying the rule for calculating the median or quantile,
-  corresponding to the rules available for `stats:quantile()`. The only
+  corresponding to the rules available for
+  [`stats::quantile()`](https://rdrr.io/r/stats/quantile.html). The only
   valid choices are type=1, 2 or 4. See Details.
 
 - probs:

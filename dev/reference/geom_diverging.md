@@ -4,7 +4,7 @@ These geometries are variations of
 [`ggplot2::geom_bar()`](https://ggplot2.tidyverse.org/reference/geom_bar.html)
 and
 [`ggplot2::geom_text()`](https://ggplot2.tidyverse.org/reference/geom_text.html)
-but provides different set of default values.
+but provide a different set of default values.
 
 ## Usage
 
@@ -85,12 +85,12 @@ geom_pyramid_text(
 
 - complete:
 
-  An aesthetic for those unobserved values should be completed, see
+  An aesthetic for those unobserved values should be completed. See
   [`stat_prop()`](https://larmarange.github.io/ggstats/dev/reference/stat_prop.md).
 
 - default_by:
 
-  Name of an aesthetic determining denominators by default, see
+  Name of an aesthetic determining denominators by default. See
   [`stat_prop()`](https://larmarange.github.io/ggstats/dev/reference/stat_prop.md).
 
 ## Details
@@ -108,7 +108,7 @@ geom_pyramid_text(
 To add labels on the bar plots, simply use `geom_diverging_text()`,
 `geom_likert_text()`, or `geom_pyramid_text()`.
 
-All these geometries relies on
+All these geometries rely on
 [`stat_prop()`](https://larmarange.github.io/ggstats/dev/reference/stat_prop.md).
 
 ## Examples

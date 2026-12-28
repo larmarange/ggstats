@@ -1,8 +1,8 @@
 # Colour scale for Likert-type plots
 
 This scale is similar to other diverging discrete colour scales, but
-allows to change the "center" of the scale using `cutoff` argument, as
-used by
+allows you to change the "center" of the scale using the `cutoff`
+argument, as used by
 [`position_likert()`](https://larmarange.github.io/ggstats/dev/reference/position_likert.md).
 
 ## Usage

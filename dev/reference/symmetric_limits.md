@@ -1,8 +1,8 @@
 # Symmetric limits
 
 Expand scale limits to make them symmetric around zero. Can be passed as
-argument to parameter `limits` of continuous scales from packages
-`{ggplot2}` or `{scales}`. Can be also used to obtain an enclosing
+an argument to the parameter `limits` of continuous scales from packages
+`{ggplot2}` or `{scales}`. Can also be used to obtain an enclosing
 symmetric range for numeric vectors.
 
 ## Usage
