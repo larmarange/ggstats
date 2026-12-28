@@ -244,6 +244,16 @@ test_that("gglikert()", {
     gglikert_stacked(df, labels_color = "black")
   )
 
+  expect_doppelganger(
+    "gglikert_stacked() labels_type count",
+    gglikert_stacked(df, labels_type = "count")
+  )
+
+  expect_doppelganger(
+    "gglikert_stacked() labels_type ratio",
+    gglikert_stacked(df, labels_type = "ratio")
+  )
+
   df_group <- df
   df_group$group1 <- sample(c("A", "B"), 150, replace = TRUE)
   df_group$group2 <- sample(c("a", "b", "c"), 150, replace = TRUE)
@@ -468,6 +478,15 @@ test_that("gglikert_side()", {
       side_values = "Neither agree nor disagree",
       cutoff = 0,
       add_totals = FALSE
+    )
+  )
+
+  expect_doppelganger(
+    "gglikert_side() labels_type ratio",
+    gglikert_side(
+      df,
+      side_values = "Neither agree nor disagree",
+      labels_type = "ratio"
     )
   )
 })
@@ -754,5 +773,112 @@ test_that("gglikert_stacked() and gglikert_side() handle numeric y", {
   expect_s3_class(
     gglikert_side(df_grp, side_values = "x", include = q1, y = grp),
     "patchwork"
+  )
+})
+
+test_that("gglikert_stacked() labels_type works", {
+  skip_if_not_installed("labelled")
+  likert_levels <- c("SD", "D", "N", "A", "SA")
+  df <- dplyr::tibble(
+    q1 = factor(
+      c("SD", "SD", "D", "N", "A", "SA"),
+      levels = likert_levels
+    )
+  )
+
+  layer_labels <- function(plot, i = 2) {
+    sort(ggplot2::ggplot_build(plot)$data[[i]]$label)
+  }
+
+  # prop (default)
+  expect_equal(
+    layer_labels(gglikert_stacked(df, labels_accuracy = 1)),
+    c("17%", "17%", "17%", "17%", "33%")
+  )
+  # count
+  expect_equal(
+    layer_labels(gglikert_stacked(df, labels_type = "count")),
+    c("1", "1", "1", "1", "2")
+  )
+  # ratio
+  expect_equal(
+    layer_labels(gglikert_stacked(df, labels_type = "ratio")),
+    c("1/6", "1/6", "1/6", "1/6", "2/6")
+  )
+  # a fixed color does not change the labels
+  expect_equal(
+    layer_labels(
+      gglikert_stacked(df, labels_type = "count", labels_color = "red")
+    ),
+    c("1", "1", "1", "1", "2")
+  )
+  # zero counts are hidden by default, shown with hide_below = NULL
+  df2 <- dplyr::tibble(
+    q1 = factor(c("SD", "SD", "N", "A", "SA", "SA"), levels = likert_levels)
+  )
+  expect_equal(
+    layer_labels(
+      gglikert_stacked(df2, labels_type = "count", labels_hide_below = NULL)
+    ),
+    c("0", "1", "1", "2", "2")
+  )
+  expect_equal(
+    layer_labels(gglikert_stacked(df2, labels_type = "count")),
+    c("", "1", "1", "2", "2")
+  )
+  # invalid value
+  expect_error(gglikert_stacked(df, labels_type = "counts"))
+})
+
+test_that("gglikert_side() forwards labels_type and totals_type", {
+  skip_if_not_installed("labelled")
+  likert_levels <- c("SD", "D", "N", "A", "SA")
+  df <- dplyr::tibble(
+    q1 = factor(
+      c("SD", "SD", "D", "N", "A", "SA"),
+      levels = likert_levels
+    )
+  )
+
+  # p[[1]] is the left plot, p[[2]] the right one (side values)
+  layer_labels <- function(plot, i = 2) {
+    sort(ggplot2::ggplot_build(plot)$data[[i]]$label)
+  }
+  totals_labels <- function(plot) {
+    sort(ggplot2::ggplot_build(plot)$data[[3]]$label)
+  }
+
+  # prop (default): the left plot excludes the side value ("N")
+  p <- gglikert_side(df, side_values = "N", labels_accuracy = 1)
+  expect_s3_class(p, "patchwork")
+  expect_equal(layer_labels(p[[1]]), c("17%", "17%", "17%", "33%"))
+  expect_equal(layer_labels(p[[2]]), "17%")
+  expect_equal(totals_labels(p[[1]]), c("33%", "50%"))
+
+  # count
+  p <- gglikert_side(df, side_values = "N", labels_type = "count")
+  expect_equal(layer_labels(p[[1]]), c("1", "1", "1", "2"))
+  expect_equal(layer_labels(p[[2]]), "1")
+  expect_equal(totals_labels(p[[1]]), c("2", "3"))
+
+  # ratio
+  p <- gglikert_side(df, side_values = "N", labels_type = "ratio")
+  expect_equal(layer_labels(p[[1]]), c("1/6", "1/6", "1/6", "2/6"))
+  expect_equal(layer_labels(p[[2]]), "1/6")
+  expect_equal(totals_labels(p[[1]]), c("2/6", "3/6"))
+
+  # totals_type can be overridden independently of labels_type
+  p <- gglikert_side(
+    df,
+    side_values = "N",
+    labels_type = "count",
+    totals_type = "ratio"
+  )
+  expect_equal(layer_labels(p[[1]]), c("1", "1", "1", "2"))
+  expect_equal(totals_labels(p[[1]]), c("2/6", "3/6"))
+
+  # invalid value
+  expect_error(
+    gglikert_side(df, side_values = "N", labels_type = "counts")
   )
 })

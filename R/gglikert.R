@@ -784,6 +784,8 @@ gglikert_data <- function(data,
 #'
 #' gglikert_stacked(df, q1:q6, add_median_line = TRUE, sort = "asc")
 #'
+#' gglikert_stacked(df, q1:q6, labels_type = "ratio")
+#'
 #' \donttest{
 #' gglikert_stacked(df_group, q1:q6, y = "group", add_median_line = TRUE) +
 #'   facet_grid(rows = vars(.question))
@@ -945,6 +947,12 @@ gglikert_stacked <- function(data,
 #'   side_values = "Neither agree nor disagree",
 #'   cutoff = 0,
 #'   add_totals = FALSE
+#' )
+#'
+#' gglikert_side(
+#'   df,
+#'   side_values = "Neither agree nor disagree",
+#'   labels_type = "ratio"
 #' )
 gglikert_side <- function(
   data,

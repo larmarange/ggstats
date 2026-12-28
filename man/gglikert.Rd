@@ -72,6 +72,7 @@ gglikert_stacked(
   factor_to_sort = ".question",
   data_fun = NULL,
   add_labels = TRUE,
+  labels_type = c("prop", "count", "ratio"),
   labels_size = 3.5,
   labels_color = "auto",
   labels_accuracy = 1,
@@ -98,12 +99,14 @@ gglikert_side(
   cutoff = NULL,
   data_fun = NULL,
   add_labels = TRUE,
+  labels_type = c("prop", "count", "ratio"),
   labels_size = 3.5,
   labels_color = "auto",
   labels_accuracy = 1,
   labels_suffix = "\%",
   labels_hide_below = 0.05,
   add_totals = TRUE,
+  totals_type = labels_type,
   totals_size = labels_size,
   totals_color = "black",
   totals_accuracy = labels_accuracy,
@@ -375,6 +378,8 @@ gglikert_stacked(df, q1:q6)
 
 gglikert_stacked(df, q1:q6, add_median_line = TRUE, sort = "asc")
 
+gglikert_stacked(df, q1:q6, labels_type = "ratio")
+
 \donttest{
 gglikert_stacked(df_group, q1:q6, y = "group", add_median_line = TRUE) +
   facet_grid(rows = vars(.question))
@@ -392,6 +397,12 @@ gglikert_side(
   side_values = "Neither agree nor disagree",
   cutoff = 0,
   add_totals = FALSE
+)
+
+gglikert_side(
+  df,
+  side_values = "Neither agree nor disagree",
+  labels_type = "ratio"
 )
 }
 \seealso{
