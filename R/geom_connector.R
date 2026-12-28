@@ -210,7 +210,7 @@ GeomConnector <- ggproto(
 #'
 #' @noRd
 connect_points <- function(data, width = 0.9, continuous = FALSE) {
-  data <- as.data.frame(data)[order(data$x), ]
+  data <- as.data.frame(data)[order(data$x), , drop = FALSE]
   n <- nrow(data)
 
   if (n <= 1) {
@@ -226,11 +226,11 @@ connect_points <- function(data, width = 0.9, continuous = FALSE) {
   d1[["..order.."]] <- 0
   if (!continuous) d1$y <- NA
 
-  d2 <- data[-1, ]
+  d2 <- data[-1, , drop = FALSE]
   d2[["..order.."]] <- -1
   d2$x <- d2$x - nudge
 
-  d3 <- data[-n, ]
+  d3 <- data[-n, , drop = FALSE]
   d3[["..order.."]] <- 1
   d3$x <- d3$x + nudge
 
