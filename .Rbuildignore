@@ -15,3 +15,4 @@ tests/testthat/Rplots.pdf
 ^LICENSE\.md$
 ^doc$
 ^Meta$
+^AGENTS\.md$
