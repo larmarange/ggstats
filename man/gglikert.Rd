@@ -20,6 +20,7 @@ gglikert(
   exclude_fill_values = NULL,
   cutoff = NULL,
   data_fun = NULL,
+  append_n_to_question = c("none", "unweighted", "weighted"),
   add_labels = TRUE,
   labels_type = c("prop", "count", "ratio"),
   labels_size = 3.5,
@@ -57,7 +58,8 @@ gglikert_data(
   factor_to_sort = ".question",
   exclude_fill_values = NULL,
   cutoff = NULL,
-  data_fun = NULL
+  data_fun = NULL,
+  append_n_to_question = c("none", "unweighted", "weighted")
 )
 
 gglikert_stacked(
@@ -71,6 +73,7 @@ gglikert_stacked(
   sort_prop_include_center = FALSE,
   factor_to_sort = ".question",
   data_fun = NULL,
+  append_n_to_question = c("none", "unweighted", "weighted"),
   add_labels = TRUE,
   labels_type = c("prop", "count", "ratio"),
   labels_size = 3.5,
@@ -98,6 +101,7 @@ gglikert_side(
   factor_to_sort = ".question",
   cutoff = NULL,
   data_fun = NULL,
+  append_n_to_question = c("none", "unweighted", "weighted"),
   add_labels = TRUE,
   labels_type = c("prop", "count", "ratio"),
   labels_size = 3.5,
@@ -175,6 +179,14 @@ by 2, i.e. it will be centered.}
 
 \item{data_fun}{for advanced usage, custom function to be applied to the
 generated dataset at the end of \code{gglikert_data()}}
+
+\item{append_n_to_question}{append the number of respondents to the
+question labels, e.g. \code{"q1 (n = 45)"}: \code{"unweighted"} counts the
+non-missing answers, \code{"weighted"} sums their weights; \code{"none"} (the
+default) does not append anything. The number of respondents is computed
+over the whole dataset, i.e. the same value is displayed in every facet
+panel. The labels are modified at the very end of \code{gglikert_data()},
+after \code{data_fun}.}
 
 \item{add_labels}{should percentage labels be added to the plot?}
 
@@ -365,6 +377,9 @@ f <- function(d) {
   d
 }
 gglikert(df, include = q1:q6, data_fun = f)
+
+# Append the number of respondents to the question labels
+gglikert(df, append_n_to_question = "unweighted")
 
 # Custom center
 gglikert(df, cutoff = 2)

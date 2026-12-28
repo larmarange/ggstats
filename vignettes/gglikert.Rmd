@@ -152,6 +152,18 @@ gglikert(df, labels_type = "ratio")
 gglikert(df, labels_type = "count", totals_type = "ratio")
 ```
 
+### Number of respondents
+
+When the number of respondents varies across questions (in presence of missing values, or when not all questions are asked to everyone), it can be appended to the question labels with `append_n_to_question`.
+
+```{r}
+gglikert(df, append_n_to_question = "unweighted")
+```
+
+With `append_n_to_question = "weighted"`, the sum of the weights is used instead (see the *Weighted data* section). This argument is also available in `gglikert_data()`.
+
+Note that the number of respondents is computed over the whole dataset: with facets, the same value is displayed in every panel.
+
 ### Totals on each side
 
 By default, totals are added on each side of the plot. In case of an uneven number of answer levels, the central level is not taken into account for computing totals. With `totals_include_center = TRUE`, half of the proportion of the central level will be added on each side.

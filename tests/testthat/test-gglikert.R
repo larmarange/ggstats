@@ -173,6 +173,11 @@ test_that("gglikert()", {
   )
 
   expect_doppelganger(
+    "gglikert() append_n_to_question",
+    gglikert(df, append_n_to_question = "unweighted")
+  )
+
+  expect_doppelganger(
     "gglikert() reverse",
     gglikert(df, y_reverse = TRUE, reverse_likert = TRUE)
   )
@@ -887,4 +892,124 @@ test_that("gglikert_side() forwards labels_type and totals_type", {
   expect_error(
     gglikert_side(df, side_values = "N", labels_type = "counts")
   )
+})
+
+test_that("gglikert_data() append_n_to_question works", {
+  skip_if_not_installed("labelled")
+  likert_levels <- c("SD", "D", "N", "A", "SA")
+  df <- dplyr::tibble(
+    q1 = factor(c("SD", "SD", "D", "N", "A", "SA"), levels = likert_levels),
+    q2 = factor(c("SA", "A", "N", "D", "SD", "SD"), levels = likert_levels),
+    q3 = factor(rep(NA_character_, 6), levels = likert_levels),
+    w = c(1.5, 1.5, 1, 1, 1, 1)
+  )
+
+  # default: labels are unchanged
+  expect_equal(
+    levels(gglikert_data(df, include = q1:q3)$.question),
+    c("q1", "q2", "q3")
+  )
+
+  # unweighted: number of non-missing answers
+  expect_equal(
+    levels(gglikert_data(df, include = q1:q3,
+      append_n_to_question = "unweighted")$.question),
+    c("q1 (n = 6)", "q2 (n = 6)", "q3 (n = 0)")
+  )
+
+  # weighted: sum of the weights of non-missing answers
+  expect_equal(
+    levels(gglikert_data(df, include = q1:q3, weights = w,
+      append_n_to_question = "weighted")$.question),
+    c("q1 (n = 7)", "q2 (n = 7)", "q3 (n = 0)")
+  )
+
+  # the append comes after data_fun: custom functions based on the
+  # original question labels still work
+  f <- function(d) {
+    d$.question <- forcats::fct_relevel(d$.question, "q3", "q1")
+    d
+  }
+  expect_no_warning(
+    d <- gglikert_data(df, include = q1:q3, data_fun = f,
+      append_n_to_question = "unweighted")
+  )
+  expect_equal(
+    levels(d$.question),
+    c("q3 (n = 0)", "q1 (n = 6)", "q2 (n = 6)")
+  )
+
+  # question labels not found in the data keep their label
+  f2 <- function(d) {
+    d$.question <- forcats::fct_expand(d$.question, "qX")
+    d
+  }
+  expect_equal(
+    levels(gglikert_data(df, include = q1:q2, data_fun = f2,
+      append_n_to_question = "unweighted")$.question),
+    c("q1 (n = 6)", "q2 (n = 6)", "qX")
+  )
+
+  # invalid value
+  expect_error(
+    gglikert_data(df, append_n_to_question = "counts")
+  )
+})
+
+test_that("gglikert*() forward append_n_to_question", {
+  skip_if_not_installed("labelled")
+  likert_levels <- c("SD", "D", "N", "A", "SA")
+  df <- dplyr::tibble(
+    q1 = factor(c("SD", "SD", "D", "N", "A", "SA"), levels = likert_levels),
+    q2 = factor(c("SA", "A", "N", "D", "SD", "SD"), levels = likert_levels)
+  )
+
+  # gglikert(): y_reverse = TRUE by default, levels are reversed
+  p <- gglikert(df, append_n_to_question = "unweighted")
+  expect_equal(
+    levels(p$data$.question),
+    c("q2 (n = 6)", "q1 (n = 6)")
+  )
+  # default: unchanged
+  expect_equal(
+    levels(gglikert(df)$data$.question),
+    c("q2", "q1")
+  )
+
+  # gglikert_stacked()
+  expect_equal(
+    levels(
+      gglikert_stacked(df, append_n_to_question = "unweighted")$data$.question
+    ),
+    c("q2 (n = 6)", "q1 (n = 6)")
+  )
+
+  # gglikert_side(): both panels
+  p_side <- gglikert_side(
+    df,
+    side_values = "N",
+    append_n_to_question = "unweighted"
+  )
+  expect_equal(
+    levels(p_side[[1]]$data$.question),
+    c("q2 (n = 6)", "q1 (n = 6)")
+  )
+  expect_equal(
+    levels(p_side[[2]]$data$.question),
+    c("q2 (n = 6)", "q1 (n = 6)")
+  )
+
+  # weighted
+  dfw <- df
+  dfw$w <- c(1.5, 1.5, 1, 1, 1, 1)
+  expect_equal(
+    levels(
+      gglikert(dfw, include = q1:q2, weights = w,
+        append_n_to_question = "weighted")$data$.question
+    ),
+    c("q2 (n = 7)", "q1 (n = 7)")
+  )
+
+  # invalid value
+  expect_error(gglikert(df, append_n_to_question = "counts"))
 })

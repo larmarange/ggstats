@@ -51,6 +51,13 @@
 #' by 2, i.e. it will be centered.
 #' @param data_fun for advanced usage, custom function to be applied to the
 #' generated dataset at the end of `gglikert_data()`
+#' @param append_n_to_question append the number of respondents to the
+#' question labels, e.g. `"q1 (n = 45)"`: `"unweighted"` counts the
+#' non-missing answers, `"weighted"` sums their weights; `"none"` (the
+#' default) does not append anything. The number of respondents is computed
+#' over the whole dataset, i.e. the same value is displayed in every facet
+#' panel. The labels are modified at the very end of `gglikert_data()`,
+#' after `data_fun`.
 #' @param add_labels should percentage labels be added to the plot?
 #' @param labels_type what to display in the labels: proportions (`"prop"`,
 #' the default), weighted counts (`"count"`), or the ratio `count/denominator`
@@ -194,6 +201,9 @@
 #' }
 #' gglikert(df, include = q1:q6, data_fun = f)
 #'
+#' # Append the number of respondents to the question labels
+#' gglikert(df, append_n_to_question = "unweighted")
+#'
 #' # Custom center
 #' gglikert(df, cutoff = 2)
 #'
@@ -214,6 +224,9 @@ gglikert <- function(data,
                      exclude_fill_values = NULL,
                      cutoff = NULL,
                      data_fun = NULL,
+                     append_n_to_question = c(
+                       "none", "unweighted", "weighted"
+                     ),
                      add_labels = TRUE,
                      labels_type = c("prop", "count", "ratio"),
                      labels_size = 3.5,
@@ -253,7 +266,8 @@ gglikert <- function(data,
       factor_to_sort = {{ factor_to_sort }},
       exclude_fill_values = exclude_fill_values,
       cutoff = cutoff,
-      data_fun = data_fun
+      data_fun = data_fun,
+      append_n_to_question = append_n_to_question
     )
 
   y <- data |> dplyr::select({{ y }}) |> colnames()
@@ -496,7 +510,10 @@ gglikert_data <- function(data,
                           factor_to_sort = ".question",
                           exclude_fill_values = NULL,
                           cutoff = NULL,
-                          data_fun = NULL) {
+                          data_fun = NULL,
+                          append_n_to_question = c(
+                            "none", "unweighted", "weighted"
+                          )) {
   rlang::check_installed("labelled")
 
   # hidden feature to bypass the computation of data
@@ -518,6 +535,7 @@ gglikert_data <- function(data,
 
   sort <- match.arg(sort)
   sort_method <- match.arg(sort_method)
+  append_n_to_question <- match.arg(append_n_to_question)
 
   variables <- data |> dplyr::select({{ include }}) |> colnames()
 
@@ -668,7 +686,50 @@ gglikert_data <- function(data,
     data <- data_fun(data)
   }
 
+  # appending n must come after data_fun so that custom functions based on
+  # the original question labels still work
+  if (append_n_to_question != "none") {
+    data <- .append_n_to_question(data, append_n_to_question)
+  }
+
   names(data$.question) <- NULL
+
+  data
+}
+
+# Append the number of respondents to the question labels,
+# e.g. "q1" becomes "q1 (n = 45)"
+# `type` is "unweighted" (number of non-missing answers) or "weighted"
+# (sum of the weights of the non-missing answers)
+.append_n_to_question <- function(data, type) {
+  if (type == "weighted") {
+    n <- data |>
+      dplyr::group_by(.data$.question) |>
+      dplyr::summarise(
+        n = sum(.data$.weights[!is.na(.data$.answer)]),
+        .groups = "drop"
+      )
+  } else {
+    n <- data |>
+      dplyr::group_by(.data$.question) |>
+      dplyr::summarise(
+        n = sum(!is.na(.data$.answer)),
+        .groups = "drop"
+      )
+  }
+
+  q <- data$.question
+  lv <- if (is.factor(q)) levels(q) else unique(as.character(q))
+  new_lv <- lv
+  idx <- match(as.character(lv), as.character(n$.question))
+  ok <- !is.na(idx)
+  new_lv[ok] <- paste0(
+    lv[ok],
+    " (n = ",
+    scales::label_number(accuracy = 1)(n$n[idx[ok]]),
+    ")"
+  )
+  data$.question <- factor(q, levels = lv, labels = new_lv)
 
   data
 }
@@ -802,6 +863,9 @@ gglikert_stacked <- function(data,
                              sort_prop_include_center = FALSE,
                              factor_to_sort = ".question",
                              data_fun = NULL,
+                             append_n_to_question = c(
+                               "none", "unweighted", "weighted"
+                             ),
                              add_labels = TRUE,
                              labels_type = c("prop", "count", "ratio"),
                              labels_size = 3.5,
@@ -827,7 +891,8 @@ gglikert_stacked <- function(data,
       sort_prop_include_center = sort_prop_include_center,
       factor_to_sort = {{ factor_to_sort }},
       exclude_fill_values = NULL,
-      data_fun = data_fun
+      data_fun = data_fun,
+      append_n_to_question = append_n_to_question
     )
 
   y <- data |> dplyr::select({{ y }}) |> colnames()
@@ -967,6 +1032,7 @@ gglikert_side <- function(
   factor_to_sort = ".question",
   cutoff = NULL,
   data_fun = NULL,
+  append_n_to_question = c("none", "unweighted", "weighted"),
   add_labels = TRUE,
   labels_type = c("prop", "count", "ratio"),
   labels_size = 3.5,
@@ -1011,7 +1077,8 @@ gglikert_side <- function(
       factor_to_sort = {{ factor_to_sort }},
       exclude_fill_values = side_values,
       cutoff = cutoff,
-      data_fun = data_fun
+      data_fun = data_fun,
+      append_n_to_question = append_n_to_question
     )
 
   y <- data |> dplyr::select({{ y }}) |> colnames()
