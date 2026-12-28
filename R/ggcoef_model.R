@@ -692,7 +692,7 @@ ggcoef_dodged <- function(
     args$y <- "label_light"
   }
 
-  if (!"dodged " %in% names(args)) {
+  if (!"dodged" %in% names(args)) {
     args$dodged <- TRUE
   }
   if (!"colour" %in% names(args)) {
@@ -927,7 +927,7 @@ ggcoef_compare <- function(
   }
 
   if (type == "dodged") {
-    if (!"dodged " %in% names(args)) {
+    if (!"dodged" %in% names(args)) {
       args$dodged <- TRUE
     }
     if (!"colour" %in% names(args)) {

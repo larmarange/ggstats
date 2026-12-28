@@ -192,7 +192,7 @@ ggcoef_multi_d_f <- function(
   }
 
   if (type == "dodged") {
-    if (!"dodged " %in% names(args)) {
+    if (!"dodged" %in% names(args)) {
       args$dodged <- TRUE
     }
     if (!"colour" %in% names(args)) {
