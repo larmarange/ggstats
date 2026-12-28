@@ -292,6 +292,19 @@ test_that("hex_bw()", {
   expect_equal(hex_bw("#444444"), "#ffffff")
 })
 
+test_that("hex_bw_threshold()", {
+  # one hex color code per value
+  expect_equal(
+    hex_bw_threshold(c("#FFFFFF", "#000000"), c(0.5, 2), threshold = 1),
+    c("#000000", "#ffffff")
+  )
+  # values below the threshold are always black, regardless of the color
+  expect_equal(
+    hex_bw_threshold(c("#000000", "#000000"), c(0.5, 2), threshold = 1),
+    c("#000000", "#ffffff")
+  )
+})
+
 test_that("gglikert_side()", {
   skip_on_cran()
   skip_if_not_installed("labelled")
