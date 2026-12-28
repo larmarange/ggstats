@@ -145,7 +145,7 @@ StatProp <- ggplot2::ggproto("StatProp", ggplot2::Stat,
     }
     if (has_x && has_y) {
       cli::cli_abort(
-        "{.fn stat_prop} can only have an {.arg x} or an {.arg y} aesthetic.",
+        "{.fn stat_prop} can only have an {.arg x} or a {.arg y} aesthetic.",
         call. = FALSE
       )
     }
