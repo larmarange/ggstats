@@ -160,6 +160,7 @@ test_that("stat_prop() complete argument", {
 })
 
 test_that("geom_prop_bar() & geom_prop_text() & geom_prop_connector()", {
+  skip_on_cran()
   library(ggplot2)
   d <- as.data.frame(Titanic)
   p <- ggplot(d) +

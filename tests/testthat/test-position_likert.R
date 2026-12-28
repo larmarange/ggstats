@@ -90,6 +90,7 @@ test_that("position_likert()", {
 })
 
 test_that("geom_diverging() & associates", {
+  skip_on_cran()
   library(ggplot2)
   p <-
     ggplot(diamonds) +
