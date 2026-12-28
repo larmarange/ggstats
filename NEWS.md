@@ -1,5 +1,16 @@
 # ggstats (development version)
 
+**Improvements**
+
+* new arguments `labels_type` and `totals_type` (`"prop"`, `"count"` or
+  `"ratio"`) for `gglikert()`, `gglikert_stacked()` and `gglikert_side()`:
+  labels and totals can now display counts or ratios (e.g. `45/150`) instead
+  of proportions (#133)
+* new argument `append_n_to_question` (`"none"`, `"unweighted"` or
+  `"weighted"`) for `gglikert()`, `gglikert_stacked()`, `gglikert_side()` and
+  `gglikert_data()`: the number of respondents can now be appended to the
+  question labels, e.g. `"q1 (n = 45)"` (#131)
+
 **Bug fix**
 
 * `weighted.quantile()` with `type = 2` now gives the same results as

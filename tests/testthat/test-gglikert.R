@@ -153,6 +153,31 @@ test_that("gglikert()", {
   )
 
   expect_doppelganger(
+    "gglikert() labels_type count",
+    gglikert(df, labels_type = "count", add_totals = FALSE)
+  )
+
+  expect_doppelganger(
+    "gglikert() labels_type ratio",
+    gglikert(df, labels_type = "ratio", add_totals = FALSE)
+  )
+
+  expect_doppelganger(
+    "gglikert() totals_type count",
+    gglikert(df, totals_type = "count")
+  )
+
+  expect_doppelganger(
+    "gglikert() totals_type ratio",
+    gglikert(df, totals_type = "ratio")
+  )
+
+  expect_doppelganger(
+    "gglikert() append_n_to_question",
+    gglikert(df, append_n_to_question = "unweighted")
+  )
+
+  expect_doppelganger(
     "gglikert() reverse",
     gglikert(df, y_reverse = TRUE, reverse_likert = TRUE)
   )
@@ -222,6 +247,16 @@ test_that("gglikert()", {
   expect_doppelganger(
     "gglikert_stacked() labels_color black",
     gglikert_stacked(df, labels_color = "black")
+  )
+
+  expect_doppelganger(
+    "gglikert_stacked() labels_type count",
+    gglikert_stacked(df, labels_type = "count")
+  )
+
+  expect_doppelganger(
+    "gglikert_stacked() labels_type ratio",
+    gglikert_stacked(df, labels_type = "ratio")
   )
 
   df_group <- df
@@ -450,6 +485,15 @@ test_that("gglikert_side()", {
       add_totals = FALSE
     )
   )
+
+  expect_doppelganger(
+    "gglikert_side() labels_type ratio",
+    gglikert_side(
+      df,
+      side_values = "Neither agree nor disagree",
+      labels_type = "ratio"
+    )
+  )
 })
 
 test_that("gglikert() accepts custom variable labels", {
@@ -466,13 +510,252 @@ test_that("gglikert() accepts custom variable labels", {
   )
 })
 
-test_that(".prop_*() and .sort_*() accept non-factor input", {
+test_that(".prop_*(), .count_*() and .sort_*() accept non-factor input", {
   w <- c(1, 1, 1)
 
   expect_equal(.prop_higher(c(1, 2, 3), w), 0.5)
   expect_equal(.prop_lower(c(1, 2, 3), w), 0.5)
+  expect_equal(.count_higher(c(1, 2, 3), w), 1.5)
+  expect_equal(.count_lower(c(1, 2, 3), w), 1.5)
   expect_equal(.sort_mean(c(1, 2, 3), w), 2)
   expect_equal(.sort_median(c(1, 2, 3), w), 2)
+})
+
+test_that(".count_lower() and .count_higher() work", {
+  likert_levels <- c("SD", "D", "N", "A", "SA")
+  x <- factor(c("SD", "D", "N", "A", "SA"), levels = likert_levels)
+
+  # centered (cutoff = 2.5): half of the central level on each side
+  expect_equal(.count_lower(x, rep(1, 5)), 2.5)
+  expect_equal(.count_higher(x, rep(1, 5)), 2.5)
+  expect_equal(.count_lower(x, rep(1, 5), include_center = FALSE), 2)
+  expect_equal(.count_higher(x, rep(1, 5), include_center = FALSE), 2)
+
+  # cutoff = 2: the split is 2 vs 3 (the central level is not involved)
+  expect_equal(.count_lower(x, rep(1, 5), cutoff = 2), 2)
+  expect_equal(.count_higher(x, rep(1, 5), cutoff = 2), 3)
+
+  # weights
+  w <- c(1, 1, 2, 1, 1)
+  expect_equal(.count_lower(x, w), 3)
+  expect_equal(.count_higher(x, w), 3)
+
+  # missing answers are not counted
+  x_na <- factor(c("SD", "D", NA, "A", "SA"), levels = likert_levels)
+  w_na <- c(1, 2, 100, 1, 1)
+  expect_equal(.count_lower(x_na, w_na), 3)
+  expect_equal(.count_higher(x_na, w_na), 2)
+
+  # excluded fill values (the cutoff is computed on the remaining levels:
+  # 4 levels here, so 2 answers are lower and 2 are higher)
+  expect_equal(.count_lower(x, rep(1, 5), exclude_fill_values = "SA"), 2)
+  expect_equal(.count_higher(x, rep(1, 5), exclude_fill_values = "SA"), 2)
+})
+
+test_that(".prop_*() are consistent with .count_*() / N", {
+  likert_levels <- c("SD", "D", "N", "A", "SA")
+  x <- factor(c("SD", "D", "N", "A", "SA", NA), levels = likert_levels)
+  w <- c(1, 2, .5, 1, 3, 100)
+  N <- sum(w[!is.na(x)])
+  expect_equal(N, 7.5)
+
+  expect_equal(.prop_lower(x, w), .count_lower(x, w) / N)
+  expect_equal(.prop_higher(x, w), .count_higher(x, w) / N)
+  expect_equal(
+    .prop_lower(x, w, include_center = FALSE),
+    .count_lower(x, w, include_center = FALSE) / N
+  )
+  expect_equal(
+    .prop_higher(x, w, include_center = FALSE),
+    .count_higher(x, w, include_center = FALSE) / N
+  )
+  expect_equal(
+    .prop_lower(x, w, cutoff = 1.5),
+    .count_lower(x, w, cutoff = 1.5) / N
+  )
+  expect_equal(
+    .prop_higher(x, w, cutoff = 1.5),
+    .count_higher(x, w, cutoff = 1.5) / N
+  )
+  expect_equal(
+    .prop_lower(x, w, exclude_fill_values = "N"),
+    .count_lower(x, w, exclude_fill_values = "N") / N
+  )
+  expect_equal(
+    .prop_higher(x, w, exclude_fill_values = "N"),
+    .count_higher(x, w, exclude_fill_values = "N") / N
+  )
+})
+
+test_that(".label_ratio_abs() works", {
+  expect_equal(.label_ratio_abs()(45, 150), "45/150")
+  expect_equal(
+    .label_ratio_abs()(c(0, 3, 45), 150),
+    c("0/150", "3/150", "45/150")
+  )
+  # hide_below is applied to the count
+  expect_equal(
+    .label_ratio_abs(hide_below = .05)(c(0, 3), 150),
+    c("", "3/150")
+  )
+  # weighted counts are rounded to integers
+  expect_equal(.label_ratio_abs()(7.8, 13.6), "8/14")
+  # custom accuracy
+  expect_equal(.label_ratio_abs(accuracy = .1)(2.34, 5.67), "2.3/5.7")
+})
+
+test_that("gglikert() labels_type works", {
+  skip_if_not_installed("labelled")
+  likert_levels <- c("SD", "D", "N", "A", "SA")
+  df <- dplyr::tibble(
+    q1 = factor(
+      c("SD", "SD", "D", "N", "A", "SA"),
+      levels = likert_levels
+    )
+  )
+
+  layer_labels <- function(plot, i = 2) {
+    sort(ggplot2::ggplot_build(plot)$data[[i]]$label)
+  }
+
+  # prop (default)
+  expect_equal(
+    layer_labels(gglikert(df, labels_accuracy = 1)),
+    c("17%", "17%", "17%", "17%", "33%")
+  )
+  # count
+  expect_equal(
+    layer_labels(gglikert(df, labels_type = "count")),
+    c("1", "1", "1", "1", "2")
+  )
+  # ratio
+  expect_equal(
+    layer_labels(gglikert(df, labels_type = "ratio")),
+    c("1/6", "1/6", "1/6", "1/6", "2/6")
+  )
+  # a fixed color does not change the labels
+  expect_equal(
+    layer_labels(
+      gglikert(df, labels_type = "count", labels_color = "red")
+    ),
+    c("1", "1", "1", "1", "2")
+  )
+  # zero counts are hidden by default, shown with hide_below = NULL
+  df2 <- dplyr::tibble(
+    q1 = factor(c("SD", "SD", "N", "A", "SA", "SA"), levels = likert_levels)
+  )
+  expect_equal(
+    layer_labels(
+      gglikert(df2, labels_type = "count", labels_hide_below = NULL)
+    ),
+    c("0", "1", "1", "2", "2")
+  )
+  expect_equal(
+    layer_labels(gglikert(df2, labels_type = "count")),
+    c("", "1", "1", "2", "2")
+  )
+  # weighted counts are rounded to integers
+  dfw <- dplyr::tibble(
+    q1 = factor(
+      c("SD", "SD", "D", "N", "A", "SA"),
+      levels = likert_levels
+    ),
+    w = c(1.5, 1.5, 1, 1, 1, 1)
+  )
+  expect_equal(
+    layer_labels(
+      gglikert(dfw, include = q1, weights = w, labels_type = "count")
+    ),
+    c("1", "1", "1", "1", "3")
+  )
+  expect_equal(
+    layer_labels(
+      gglikert(dfw, include = q1, weights = w, labels_type = "ratio")
+    ),
+    c("1/7", "1/7", "1/7", "1/7", "3/7")
+  )
+  # ratios are computed within each facet
+  # (SD and D are not observed in group B: their zero counts are hidden)
+  dff <- dplyr::tibble(
+    q1 = factor(
+      c("SD", "D", "N", "A", "SA", "SD", "SA", "A", "N"),
+      levels = likert_levels
+    ),
+    grp = c(rep("A", 6), rep("B", 3))
+  )
+  expect_equal(
+    layer_labels(
+      gglikert(dff, include = q1, labels_type = "ratio",
+        facet_cols = vars(grp)
+      )
+    ),
+    c("", "", "1/3", "1/3", "1/3", "1/6", "1/6", "1/6", "1/6", "2/6")
+  )
+  # invalid value
+  expect_error(gglikert(df, labels_type = "counts"))
+})
+
+test_that("gglikert() totals_type works", {
+  skip_if_not_installed("labelled")
+  likert_levels <- c("SD", "D", "N", "A", "SA")
+  df <- dplyr::tibble(
+    q1 = factor(
+      c("SD", "SD", "D", "N", "A", "SA"),
+      levels = likert_levels
+    )
+  )
+
+  totals_labels <- function(plot) {
+    sort(ggplot2::ggplot_build(plot)$data[[3]]$label)
+  }
+
+  # prop (default): lower = SD + D = 3/6, higher = A + SA = 2/6
+  expect_equal(
+    totals_labels(gglikert(df)),
+    c("33%", "50%")
+  )
+  # count
+  expect_equal(
+    totals_labels(gglikert(df, totals_type = "count")),
+    c("2", "3")
+  )
+  # ratio
+  expect_equal(
+    totals_labels(gglikert(df, totals_type = "ratio")),
+    c("2/6", "3/6")
+  )
+  # totals_type defaults to labels_type (as totals_size does)
+  expect_equal(
+    totals_labels(gglikert(df, labels_type = "count")),
+    c("2", "3")
+  )
+  # ...and can be overridden
+  expect_equal(
+    totals_labels(
+      gglikert(df, labels_type = "count", totals_type = "prop")
+    ),
+    c("33%", "50%")
+  )
+  # weighted totals
+  dfw <- dplyr::tibble(
+    q1 = factor(
+      c("SD", "SD", "D", "N", "A", "SA"),
+      levels = likert_levels
+    ),
+    w = c(1.5, 1.5, 1, 1, 1, 1)
+  )
+  expect_equal(
+    totals_labels(
+      gglikert(dfw, include = q1, weights = w, totals_type = "count")
+    ),
+    c("2", "4")
+  )
+  expect_equal(
+    totals_labels(
+      gglikert(dfw, include = q1, weights = w, totals_type = "ratio")
+    ),
+    c("2/7", "4/7")
+  )
 })
 
 test_that("gglikert_stacked() and gglikert_side() handle numeric y", {
@@ -502,4 +785,248 @@ test_that("gglikert_stacked() and gglikert_side() handle numeric y", {
     gglikert_side(df_grp, side_values = "x", include = q1, y = grp),
     "patchwork"
   )
+})
+
+test_that("gglikert_stacked() labels_type works", {
+  skip_if_not_installed("labelled")
+  likert_levels <- c("SD", "D", "N", "A", "SA")
+  df <- dplyr::tibble(
+    q1 = factor(
+      c("SD", "SD", "D", "N", "A", "SA"),
+      levels = likert_levels
+    )
+  )
+
+  layer_labels <- function(plot, i = 2) {
+    sort(ggplot2::ggplot_build(plot)$data[[i]]$label)
+  }
+
+  # prop (default)
+  expect_equal(
+    layer_labels(gglikert_stacked(df, labels_accuracy = 1)),
+    c("17%", "17%", "17%", "17%", "33%")
+  )
+  # count
+  expect_equal(
+    layer_labels(gglikert_stacked(df, labels_type = "count")),
+    c("1", "1", "1", "1", "2")
+  )
+  # ratio
+  expect_equal(
+    layer_labels(gglikert_stacked(df, labels_type = "ratio")),
+    c("1/6", "1/6", "1/6", "1/6", "2/6")
+  )
+  # a fixed color does not change the labels
+  expect_equal(
+    layer_labels(
+      gglikert_stacked(df, labels_type = "count", labels_color = "red")
+    ),
+    c("1", "1", "1", "1", "2")
+  )
+  # zero counts are hidden by default, shown with hide_below = NULL
+  df2 <- dplyr::tibble(
+    q1 = factor(c("SD", "SD", "N", "A", "SA", "SA"), levels = likert_levels)
+  )
+  expect_equal(
+    layer_labels(
+      gglikert_stacked(df2, labels_type = "count", labels_hide_below = NULL)
+    ),
+    c("0", "1", "1", "2", "2")
+  )
+  expect_equal(
+    layer_labels(gglikert_stacked(df2, labels_type = "count")),
+    c("", "1", "1", "2", "2")
+  )
+  # invalid value
+  expect_error(gglikert_stacked(df, labels_type = "counts"))
+})
+
+test_that("gglikert_side() forwards labels_type and totals_type", {
+  skip_if_not_installed("labelled")
+  likert_levels <- c("SD", "D", "N", "A", "SA")
+  df <- dplyr::tibble(
+    q1 = factor(
+      c("SD", "SD", "D", "N", "A", "SA"),
+      levels = likert_levels
+    )
+  )
+
+  # p[[1]] is the left plot, p[[2]] the right one (side values)
+  layer_labels <- function(plot, i = 2) {
+    sort(ggplot2::ggplot_build(plot)$data[[i]]$label)
+  }
+  totals_labels <- function(plot) {
+    sort(ggplot2::ggplot_build(plot)$data[[3]]$label)
+  }
+
+  # prop (default): the left plot excludes the side value ("N")
+  p <- gglikert_side(df, side_values = "N", labels_accuracy = 1)
+  expect_s3_class(p, "patchwork")
+  expect_equal(layer_labels(p[[1]]), c("17%", "17%", "17%", "33%"))
+  expect_equal(layer_labels(p[[2]]), "17%")
+  expect_equal(totals_labels(p[[1]]), c("33%", "50%"))
+
+  # count
+  p <- gglikert_side(df, side_values = "N", labels_type = "count")
+  expect_equal(layer_labels(p[[1]]), c("1", "1", "1", "2"))
+  expect_equal(layer_labels(p[[2]]), "1")
+  expect_equal(totals_labels(p[[1]]), c("2", "3"))
+
+  # ratio
+  p <- gglikert_side(df, side_values = "N", labels_type = "ratio")
+  expect_equal(layer_labels(p[[1]]), c("1/6", "1/6", "1/6", "2/6"))
+  expect_equal(layer_labels(p[[2]]), "1/6")
+  expect_equal(totals_labels(p[[1]]), c("2/6", "3/6"))
+
+  # totals_type can be overridden independently of labels_type
+  p <- gglikert_side(
+    df,
+    side_values = "N",
+    labels_type = "count",
+    totals_type = "ratio"
+  )
+  expect_equal(layer_labels(p[[1]]), c("1", "1", "1", "2"))
+  expect_equal(totals_labels(p[[1]]), c("2/6", "3/6"))
+
+  # invalid value
+  expect_error(
+    gglikert_side(df, side_values = "N", labels_type = "counts")
+  )
+})
+
+test_that("gglikert_data() append_n_to_question works", {
+  skip_if_not_installed("labelled")
+  likert_levels <- c("SD", "D", "N", "A", "SA")
+  df <- dplyr::tibble(
+    q1 = factor(c("SD", "SD", "D", "N", "A", "SA"), levels = likert_levels),
+    q2 = factor(c("SA", "A", "N", "D", "SD", "SD"), levels = likert_levels),
+    q3 = factor(rep(NA_character_, 6), levels = likert_levels),
+    w = c(1.5, 1.5, 1, 1, 1, 1)
+  )
+
+  # default: labels are unchanged
+  expect_equal(
+    levels(gglikert_data(df, include = q1:q3)$.question),
+    c("q1", "q2", "q3")
+  )
+
+  # unweighted: number of non-missing answers
+  d <- gglikert_data(df, include = q1:q3, append_n_to_question = "unweighted")
+  expect_equal(
+    levels(d$.question),
+    c("q1 (n = 6)", "q2 (n = 6)", "q3 (n = 0)")
+  )
+
+  # weighted: sum of the weights of non-missing answers
+  d <- gglikert_data(
+    df,
+    include = q1:q3,
+    weights = w,
+    append_n_to_question = "weighted"
+  )
+  expect_equal(
+    levels(d$.question),
+    c("q1 (n = 7)", "q2 (n = 7)", "q3 (n = 0)")
+  )
+
+  # the append comes after data_fun: custom functions based on the
+  # original question labels still work
+  f <- function(d) {
+    d$.question <- forcats::fct_relevel(d$.question, "q3", "q1")
+    d
+  }
+  expect_no_warning(
+    d <- gglikert_data(
+      df,
+      include = q1:q3,
+      data_fun = f,
+      append_n_to_question = "unweighted"
+    )
+  )
+  expect_equal(
+    levels(d$.question),
+    c("q3 (n = 0)", "q1 (n = 6)", "q2 (n = 6)")
+  )
+
+  # question labels not found in the data keep their label
+  f2 <- function(d) {
+    d$.question <- forcats::fct_expand(d$.question, "qX")
+    d
+  }
+  d <- gglikert_data(
+    df,
+    include = q1:q2,
+    data_fun = f2,
+    append_n_to_question = "unweighted"
+  )
+  expect_equal(
+    levels(d$.question),
+    c("q1 (n = 6)", "q2 (n = 6)", "qX")
+  )
+
+  # invalid value
+  expect_error(
+    gglikert_data(df, append_n_to_question = "counts")
+  )
+})
+
+test_that("gglikert*() forward append_n_to_question", {
+  skip_if_not_installed("labelled")
+  likert_levels <- c("SD", "D", "N", "A", "SA")
+  df <- dplyr::tibble(
+    q1 = factor(c("SD", "SD", "D", "N", "A", "SA"), levels = likert_levels),
+    q2 = factor(c("SA", "A", "N", "D", "SD", "SD"), levels = likert_levels)
+  )
+
+  # gglikert(): y_reverse = TRUE by default, levels are reversed
+  p <- gglikert(df, append_n_to_question = "unweighted")
+  expect_equal(
+    levels(p$data$.question),
+    c("q2 (n = 6)", "q1 (n = 6)")
+  )
+  # default: unchanged
+  expect_equal(
+    levels(gglikert(df)$data$.question),
+    c("q2", "q1")
+  )
+
+  # for gglikert_stacked()
+  expect_equal(
+    levels(
+      gglikert_stacked(df, append_n_to_question = "unweighted")$data$.question
+    ),
+    c("q2 (n = 6)", "q1 (n = 6)")
+  )
+
+  # gglikert_side(): both panels
+  p_side <- gglikert_side(
+    df,
+    side_values = "N",
+    append_n_to_question = "unweighted"
+  )
+  expect_equal(
+    levels(p_side[[1]]$data$.question),
+    c("q2 (n = 6)", "q1 (n = 6)")
+  )
+  expect_equal(
+    levels(p_side[[2]]$data$.question),
+    c("q2 (n = 6)", "q1 (n = 6)")
+  )
+
+  # weighted
+  dfw <- df
+  dfw$w <- c(1.5, 1.5, 1, 1, 1, 1)
+  p <- gglikert(
+    dfw,
+    include = q1:q2,
+    weights = w,
+    append_n_to_question = "weighted"
+  )
+  expect_equal(
+    levels(p$data$.question),
+    c("q2 (n = 7)", "q1 (n = 7)")
+  )
+
+  # invalid value
+  expect_error(gglikert(df, append_n_to_question = "counts"))
 })

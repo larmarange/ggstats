@@ -51,19 +51,33 @@
 #' by 2, i.e. it will be centered.
 #' @param data_fun for advanced usage, custom function to be applied to the
 #' generated dataset at the end of `gglikert_data()`
+#' @param append_n_to_question append the number of respondents to the
+#' question labels, e.g. `"q1 (n = 45)"`: `"unweighted"` counts the
+#' non-missing answers, `"weighted"` sums their weights; `"none"` (the
+#' default) does not append anything. The number of respondents is computed
+#' over the whole dataset, i.e. the same value is displayed in every facet
+#' panel. The labels are modified at the very end of `gglikert_data()`,
+#' after `data_fun`.
 #' @param add_labels should percentage labels be added to the plot?
+#' @param labels_type what to display in the labels: proportions (`"prop"`,
+#' the default), weighted counts (`"count"`), or the ratio `count/denominator`
+#' (`"ratio"`, e.g. `"45/150"`)? Note that bars are always displayed as
+#' proportions, and the x axis is not affected by this argument.
 #' @param labels_size size of the percentage labels
 #' @param labels_color color of the percentage labels (`"auto"` to use
 #' `hex_bw()` to determine a font color based on background color)
 #' @param labels_accuracy accuracy of the percentages, see
-#' [scales::label_percent()]
+#' [scales::label_percent()] (only used when `labels_type = "prop"`)
 #' @param labels_suffix text displayed after the percentages, see
-#' [scales::label_percent()]
+#' [scales::label_percent()] (only used when `labels_type = "prop"`)
 #' @param labels_hide_below if provided, values below will be masked, see
-#' [label_percent_abs()]
+#' [label_percent_abs()]; applied to proportions when `labels_type = "prop"`,
+#' and to counts otherwise
 #' @param add_totals should the total proportions of negative and positive
 #' answers be added to plot? You could also use `"left"` or `"right"` to display
 #' totals only on one side.
+#' @param totals_type what to display in the totals (`"prop"`, `"count"` or
+#' `"ratio"`, see `labels_type`); defaults to `labels_type`
 #' @param totals_size size of the total proportions
 #' @param totals_color color of the total proportions
 #' @param totals_accuracy accuracy of the total proportions, see
@@ -128,6 +142,18 @@
 #'
 #' gglikert(df, add_totals = FALSE, add_labels = FALSE)
 #'
+#' # Counts or ratios instead of proportions (labels and totals)
+#' gglikert(df, labels_type = "count")
+#'
+#' gglikert(df, labels_type = "ratio", labels_size = 2.5)
+#'
+#' gglikert(
+#'   df,
+#'   labels_type = "count",
+#'   totals_type = "ratio",
+#'   totals_include_center = TRUE
+#' )
+#'
 #' gglikert(
 #'   df,
 #'   totals_include_center = TRUE,
@@ -175,6 +201,9 @@
 #' }
 #' gglikert(df, include = q1:q6, data_fun = f)
 #'
+#' # Append the number of respondents to the question labels
+#' gglikert(df, append_n_to_question = "unweighted")
+#'
 #' # Custom center
 #' gglikert(df, cutoff = 2)
 #'
@@ -195,13 +224,18 @@ gglikert <- function(data,
                      exclude_fill_values = NULL,
                      cutoff = NULL,
                      data_fun = NULL,
+                     append_n_to_question = c(
+                       "none", "unweighted", "weighted"
+                     ),
                      add_labels = TRUE,
+                     labels_type = c("prop", "count", "ratio"),
                      labels_size = 3.5,
                      labels_color = "auto",
                      labels_accuracy = 1,
                      labels_suffix = "%",
                      labels_hide_below = .05,
                      add_totals = TRUE,
+                     totals_type = labels_type,
                      totals_size = labels_size,
                      totals_color = "black",
                      totals_accuracy = labels_accuracy,
@@ -217,6 +251,9 @@ gglikert <- function(data,
                      facet_cols = NULL,
                      facet_label_wrap = 50,
                      symmetric = FALSE) {
+  labels_type <- match.arg(labels_type)
+  totals_type <- match.arg(totals_type, c("prop", "count", "ratio"))
+
   data <-
     gglikert_data(
       data,
@@ -229,7 +266,8 @@ gglikert <- function(data,
       factor_to_sort = {{ factor_to_sort }},
       exclude_fill_values = exclude_fill_values,
       cutoff = cutoff,
-      data_fun = data_fun
+      data_fun = data_fun,
+      append_n_to_question = append_n_to_question
     )
 
   y <- data |> dplyr::select({{ y }}) |> colnames()
@@ -261,50 +299,62 @@ gglikert <- function(data,
       width = width
     )
 
-  if (add_labels && labels_color == "auto") {
-    p <- p +
-      geom_text(
-        mapping = aes(
-          label = label_percent_abs(
-            hide_below = labels_hide_below,
-            accuracy = labels_accuracy,
-            suffix = labels_suffix
-          )(after_stat(prop)),
-          color = after_scale(hex_bw(.data$fill))
-        ),
-        stat = StatProp,
-        complete = "fill",
-        position = position_likert(
-          vjust = .5,
-          reverse = reverse_likert,
-          exclude_fill_values = exclude_fill_values,
-          cutoff = cutoff
-        ),
-        size = labels_size
+  if (add_labels) {
+    label_mapping <- switch(labels_type,
+      prop = aes(
+        label = label_percent_abs(
+          hide_below = labels_hide_below,
+          accuracy = labels_accuracy,
+          suffix = labels_suffix
+        )(after_stat(prop))
+      ),
+      count = aes(
+        label = label_number_abs(
+          hide_below = labels_hide_below,
+          accuracy = 1
+        )(after_stat(count))
+      ),
+      ratio = aes(
+        label = .label_ratio_abs(
+          hide_below = labels_hide_below,
+          accuracy = 1
+        )(after_stat(count), after_stat(denominator))
       )
-  }
+    )
 
-  if (add_labels && labels_color != "auto") {
-    p <- p +
-      geom_text(
-        mapping = aes(
-          label = label_percent_abs(
-            hide_below = labels_hide_below,
-            accuracy = labels_accuracy,
-            suffix = labels_suffix
-          )(after_stat(prop))
-        ),
-        stat = StatProp,
-        complete = "fill",
-        position = position_likert(
-          vjust = .5,
-          reverse = reverse_likert,
-          exclude_fill_values = exclude_fill_values,
-          cutoff = cutoff
-        ),
-        size = labels_size,
-        color = labels_color
-      )
+    if (labels_color == "auto") {
+      p <- p +
+        geom_text(
+          mapping = aes(
+            !!!label_mapping,
+            color = after_scale(hex_bw(.data$fill))
+          ),
+          stat = StatProp,
+          complete = "fill",
+          position = position_likert(
+            vjust = .5,
+            reverse = reverse_likert,
+            exclude_fill_values = exclude_fill_values,
+            cutoff = cutoff
+          ),
+          size = labels_size
+        )
+    } else {
+      p <- p +
+        geom_text(
+          mapping = label_mapping,
+          stat = StatProp,
+          complete = "fill",
+          position = position_likert(
+            vjust = .5,
+            reverse = reverse_likert,
+            exclude_fill_values = exclude_fill_values,
+            cutoff = cutoff
+          ),
+          size = labels_size,
+          color = labels_color
+        )
+    }
   }
 
   if (!isFALSE(add_totals)) {
@@ -327,14 +377,17 @@ gglikert <- function(data,
           exclude_fill_values = exclude_fill_values,
           cutoff = cutoff
         ),
-        label_lower = .prop_lower(
+        n = sum(
+          as.integer(!is.na(.data$.answer)) * .data$.weights
+        ),
+        count_lower = .count_lower(
           .data$.answer,
           .data$.weights,
           include_center = totals_include_center,
           exclude_fill_values = exclude_fill_values,
           cutoff = cutoff
         ),
-        label_higher = .prop_higher(
+        count_higher = .count_higher(
           .data$.answer,
           .data$.weights,
           include_center = totals_include_center,
@@ -344,16 +397,30 @@ gglikert <- function(data,
       ) |>
       dplyr::ungroup() |>
       dplyr::mutate(
-        label_lower =
-          label_percent_abs(
+        label_lower = switch(
+          totals_type,
+          prop = label_percent_abs(
             accuracy = totals_accuracy,
             suffix = totals_suffix
-          )(.data$label_lower),
-        label_higher =
-          label_percent_abs(
+          )(.data$count_lower / .data$n),
+          count = label_number_abs(accuracy = 1)(.data$count_lower),
+          ratio = .label_ratio_abs(accuracy = 1)(
+            .data$count_lower,
+            .data$n
+          )
+        ),
+        label_higher = switch(
+          totals_type,
+          prop = label_percent_abs(
             accuracy = totals_accuracy,
             suffix = totals_suffix
-          )(.data$label_higher),
+          )(.data$count_higher / .data$n),
+          count = label_number_abs(accuracy = 1)(.data$count_higher),
+          ratio = .label_ratio_abs(accuracy = 1)(
+            .data$count_higher,
+            .data$n
+          )
+        ),
         x_lower = dplyr::if_else(
           symmetric,
           -1 * max(.data$prop_lower, .data$prop_higher) - totals_hjust,
@@ -443,7 +510,10 @@ gglikert_data <- function(data,
                           factor_to_sort = ".question",
                           exclude_fill_values = NULL,
                           cutoff = NULL,
-                          data_fun = NULL) {
+                          data_fun = NULL,
+                          append_n_to_question = c(
+                            "none", "unweighted", "weighted"
+                          )) {
   rlang::check_installed("labelled")
 
   # hidden feature to bypass the computation of data
@@ -465,6 +535,7 @@ gglikert_data <- function(data,
 
   sort <- match.arg(sort)
   sort_method <- match.arg(sort_method)
+  append_n_to_question <- match.arg(append_n_to_question)
 
   variables <- data |> dplyr::select({{ include }}) |> colnames()
 
@@ -615,17 +686,59 @@ gglikert_data <- function(data,
     data <- data_fun(data)
   }
 
+  # appending n must come after data_fun so that custom functions based on
+  # the original question labels still work
+  if (append_n_to_question != "none") {
+    data <- .append_n_to_question(data, append_n_to_question)
+  }
+
   names(data$.question) <- NULL
 
   data
 }
 
-# Compute the proportion being higher than the center
+# Append the number of respondents to the question labels,
+# e.g. "q1" becomes "q1 (n = 45)"
+# `type` is "unweighted" (number of non-missing answers) or "weighted"
+# (sum of the weights of the non-missing answers)
+.append_n_to_question <- function(data, type) {
+  if (type == "weighted") {
+    n <- data |>
+      dplyr::group_by(.data$.question) |>
+      dplyr::summarise(
+        n = sum(.data$.weights[!is.na(.data$.answer)]),
+        .groups = "drop"
+      )
+  } else {
+    n <- data |>
+      dplyr::group_by(.data$.question) |>
+      dplyr::summarise(
+        n = sum(!is.na(.data$.answer)),
+        .groups = "drop"
+      )
+  }
+
+  q <- data$.question
+  lv <- if (is.factor(q)) levels(q) else unique(as.character(q))
+  new_lv <- lv
+  idx <- match(as.character(lv), as.character(n$.question))
+  ok <- !is.na(idx)
+  new_lv[ok] <- paste0(
+    lv[ok],
+    " (n = ",
+    scales::label_number(accuracy = 1)(n$n[idx[ok]]),
+    ")"
+  )
+  data$.question <- factor(q, levels = lv, labels = new_lv)
+
+  data
+}
+
+# Compute the (weighted) number of answers being higher than the center
 # Option to include the centre (if yes, only half taken into account)
-.prop_higher <- function(x, w, include_center = TRUE,
-                         exclude_fill_values = NULL,
-                         cutoff = NULL) {
-  N <- sum(as.integer(!is.na(x)) * w)
+.count_higher <- function(x, w, include_center = TRUE,
+                          exclude_fill_values = NULL,
+                          cutoff = NULL) {
   if (!is.factor(x)) x <- factor(x)
   if (!is.null(exclude_fill_values)) {
     l <- levels(x)
@@ -639,15 +752,23 @@ gglikert_data <- function(data,
     w * as.integer(x >= cutoff + 1),
     include_center * w * (x == m) * (m - cutoff),
     na.rm = TRUE
-  ) / N
+  )
 }
 
 # Compute the proportion being higher than the center
 # Option to include the centre (if yes, only half taken into account)
-.prop_lower <- function(x, w, include_center = TRUE,
-                        exclude_fill_values = NULL,
-                        cutoff = NULL) {
+.prop_higher <- function(x, w, include_center = TRUE,
+                         exclude_fill_values = NULL,
+                         cutoff = NULL) {
   N <- sum(as.integer(!is.na(x)) * w)
+  .count_higher(x, w, include_center, exclude_fill_values, cutoff) / N
+}
+
+# Compute the (weighted) number of answers being lower than the center
+# Option to include the centre (if yes, only half taken into account)
+.count_lower <- function(x, w, include_center = TRUE,
+                         exclude_fill_values = NULL,
+                         cutoff = NULL) {
   if (!is.factor(x)) x <- factor(x)
   if (!is.null(exclude_fill_values)) {
     l <- levels(x)
@@ -661,7 +782,16 @@ gglikert_data <- function(data,
     w * as.integer(x <= cutoff),
     include_center * w * (x == m) * (cutoff %% 1),
     na.rm = TRUE
-  ) / N
+  )
+}
+
+# Compute the proportion being lower than the center
+# Option to include the centre (if yes, only half taken into account)
+.prop_lower <- function(x, w, include_center = TRUE,
+                        exclude_fill_values = NULL,
+                        cutoff = NULL) {
+  N <- sum(as.integer(!is.na(x)) * w)
+  .count_lower(x, w, include_center, exclude_fill_values, cutoff) / N
 }
 
 #' @importFrom stats weighted.mean
@@ -690,6 +820,21 @@ gglikert_data <- function(data,
     stats::weighted.mean(x < med, w, na.rm = TRUE)
 }
 
+# Label the ratio "count/denominator" (e.g. "45/150")
+# `hide_below` is applied to the count
+.label_ratio_abs <- function(hide_below = NULL, accuracy = 1) {
+  function(count, denominator) {
+    res <- paste0(
+      scales::label_number(accuracy = accuracy)(count), "/",
+      scales::label_number(accuracy = accuracy)(denominator)
+    )
+    if (!is.null(hide_below)) {
+      res[count < hide_below] <- ""
+    }
+    res
+  }
+}
+
 #' @rdname gglikert
 #' @param add_median_line add a vertical line at 50%?
 #' @param reverse_fill if `TRUE`, will reverse the default stacking order,
@@ -699,6 +844,8 @@ gglikert_data <- function(data,
 #' gglikert_stacked(df, q1:q6)
 #'
 #' gglikert_stacked(df, q1:q6, add_median_line = TRUE, sort = "asc")
+#'
+#' gglikert_stacked(df, q1:q6, labels_type = "ratio")
 #'
 #' \donttest{
 #' gglikert_stacked(df_group, q1:q6, y = "group", add_median_line = TRUE) +
@@ -716,7 +863,11 @@ gglikert_stacked <- function(data,
                              sort_prop_include_center = FALSE,
                              factor_to_sort = ".question",
                              data_fun = NULL,
+                             append_n_to_question = c(
+                               "none", "unweighted", "weighted"
+                             ),
                              add_labels = TRUE,
+                             labels_type = c("prop", "count", "ratio"),
                              labels_size = 3.5,
                              labels_color = "auto",
                              labels_accuracy = 1,
@@ -727,6 +878,8 @@ gglikert_stacked <- function(data,
                              y_label_wrap = 50,
                              reverse_fill = TRUE,
                              width = .9) {
+  labels_type <- match.arg(labels_type)
+
   data <-
     gglikert_data(
       data,
@@ -738,7 +891,8 @@ gglikert_stacked <- function(data,
       sort_prop_include_center = sort_prop_include_center,
       factor_to_sort = {{ factor_to_sort }},
       exclude_fill_values = NULL,
-      data_fun = data_fun
+      data_fun = data_fun,
+      append_n_to_question = append_n_to_question
     )
 
   y <- data |> dplyr::select({{ y }}) |> colnames()
@@ -766,46 +920,58 @@ gglikert_stacked <- function(data,
       width = width
     )
 
-  if (add_labels && labels_color == "auto") {
-    p <- p +
-      geom_text(
-        mapping = aes(
-          label = label_percent_abs(
-            hide_below = labels_hide_below,
-            accuracy = labels_accuracy,
-            suffix = labels_suffix
-          )(after_stat(prop)),
-          color = after_scale(hex_bw(.data$fill))
-        ),
-        stat = StatProp,
-        complete = "fill",
-        position = position_fill(
-          vjust = .5,
-          reverse = reverse_fill
-        ),
-        size = labels_size
+  if (add_labels) {
+    label_mapping <- switch(labels_type,
+      prop = aes(
+        label = label_percent_abs(
+          hide_below = labels_hide_below,
+          accuracy = labels_accuracy,
+          suffix = labels_suffix
+        )(after_stat(prop))
+      ),
+      count = aes(
+        label = label_number_abs(
+          hide_below = labels_hide_below,
+          accuracy = 1
+        )(after_stat(count))
+      ),
+      ratio = aes(
+        label = .label_ratio_abs(
+          hide_below = labels_hide_below,
+          accuracy = 1
+        )(after_stat(count), after_stat(denominator))
       )
-  }
+    )
 
-  if (add_labels && labels_color != "auto") {
-    p <- p +
-      geom_text(
-        mapping = aes(
-          label = label_percent_abs(
-            hide_below = labels_hide_below,
-            accuracy = labels_accuracy,
-            suffix = labels_suffix
-          )(after_stat(prop))
-        ),
-        stat = StatProp,
-        complete = "fill",
-        position = position_fill(
-          vjust = .5,
-          reverse = reverse_fill
-        ),
-        size = labels_size,
-        color = labels_color
-      )
+    if (labels_color == "auto") {
+      p <- p +
+        geom_text(
+          mapping = aes(
+            !!!label_mapping,
+            color = after_scale(hex_bw(.data$fill))
+          ),
+          stat = StatProp,
+          complete = "fill",
+          position = position_fill(
+            vjust = .5,
+            reverse = reverse_fill
+          ),
+          size = labels_size
+        )
+    } else {
+      p <- p +
+        geom_text(
+          mapping = label_mapping,
+          stat = StatProp,
+          complete = "fill",
+          position = position_fill(
+            vjust = .5,
+            reverse = reverse_fill
+          ),
+          size = labels_size,
+          color = labels_color
+        )
+    }
   }
 
   if (add_median_line) {
@@ -847,6 +1013,12 @@ gglikert_stacked <- function(data,
 #'   cutoff = 0,
 #'   add_totals = FALSE
 #' )
+#'
+#' gglikert_side(
+#'   df,
+#'   side_values = "Neither agree nor disagree",
+#'   labels_type = "ratio"
+#' )
 gglikert_side <- function(
   data,
   include = dplyr::everything(),
@@ -860,13 +1032,16 @@ gglikert_side <- function(
   factor_to_sort = ".question",
   cutoff = NULL,
   data_fun = NULL,
+  append_n_to_question = c("none", "unweighted", "weighted"),
   add_labels = TRUE,
+  labels_type = c("prop", "count", "ratio"),
   labels_size = 3.5,
   labels_color = "auto",
   labels_accuracy = 1,
   labels_suffix = "%",
   labels_hide_below = .05,
   add_totals = TRUE,
+  totals_type = labels_type,
   totals_size = labels_size,
   totals_color = "black",
   totals_accuracy = labels_accuracy,
@@ -884,6 +1059,9 @@ gglikert_side <- function(
   symmetric = FALSE,
   coord_ratio = NULL
 ) {
+  labels_type <- match.arg(labels_type)
+  totals_type <- match.arg(totals_type, c("prop", "count", "ratio"))
+
   if (!is.character(side_values))
     cli::cli_abort("{.arg side_values} should be character.")
 
@@ -899,7 +1077,8 @@ gglikert_side <- function(
       factor_to_sort = {{ factor_to_sort }},
       exclude_fill_values = side_values,
       cutoff = cutoff,
-      data_fun = data_fun
+      data_fun = data_fun,
+      append_n_to_question = append_n_to_question
     )
 
   y <- data |> dplyr::select({{ y }}) |> colnames()
@@ -922,12 +1101,14 @@ gglikert_side <- function(
       cutoff = cutoff,
       data_fun = "as_is",
       add_labels = add_labels,
+      labels_type = labels_type,
       labels_size = labels_size,
       labels_color = labels_color,
       labels_accuracy = labels_accuracy,
       labels_suffix = labels_suffix,
       labels_hide_below = labels_hide_below,
       add_totals = add_totals,
+      totals_type = totals_type,
       totals_size = totals_size,
       totals_color = totals_color,
       totals_accuracy = totals_accuracy,
@@ -959,6 +1140,7 @@ gglikert_side <- function(
       cutoff = 0,
       data_fun = "as_is",
       add_labels = add_labels,
+      labels_type = labels_type,
       labels_size = labels_size,
       labels_color = labels_color,
       labels_accuracy = labels_accuracy,
