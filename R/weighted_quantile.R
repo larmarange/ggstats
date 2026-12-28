@@ -15,19 +15,13 @@
 #' The `i`th observation `x[i]` is treated as having a weight proportional to
 #' `w[i]`.
 #'
-#' The weighted median is a value `m` such that the total weight of data less
-#' than or equal to `m` is equal to half the total weight. More generally, the
-#' weighted quantile with probability `p` is a value `q` such that the total
-#' weight of data less than or equal to `q` is equal to `p` times the total
-#' weight.
+#' The weighted median is the weighted quantile at probability 0.5.
+#' For probability `p`, the target is `p` times the total weight:
 #'
-#' If there is no such value, then
-#'
-#' - if `type = 1`, the next largest value is returned (this is the
-#'   right-continuous inverse of the left-continuous cumulative distribution
-#'   function);
-#' - if `type = 2`, the average of the two surrounding values is returned
-#'   (the average of the right-continuous and left-continuous inverses);
+#' - if `type = 1`, the first value whose cumulative weight reaches the target
+#'   is returned;
+#' - if `type = 2`, the same rule applies, except that at an exact interior
+#'   boundary the two adjacent values are averaged, as in [stats::quantile()];
 #' - if `type = 4`, linear interpolation is performed.
 #'
 #' Note that the default rule for `weighted.median()` is `type = 2`, consistent
@@ -75,28 +69,46 @@ weighted.quantile <- function(x, w, probs = seq(0, 1, 0.25),
   if (all(w == 0)) {
     cli::cli_abort("All weights are zero", call. = FALSE)
   }
+  # Only observations with positive mass belong in the interpolation.
+  positive <- w > 0
+  x <- x[positive]
+  w <- w[positive]
   oo <- order(x)
   x <- x[oo]
   w <- w[oo]
-  Fx <- cumsum(w) / sum(w)
+  if (type == 2) {
+    # Accumulate whole and fractional parts separately. The whole
+    # parts sum to at most 2^52, so their running sums are exact.
+    scaled <- w / max(w) / (length(w) * .Machine$double.eps)
+    whole <- floor(scaled)
+    cw <- cumsum(whole) + cumsum(scaled - whole)
+    Fx <- cw / cw[length(w)]
+  } else {
+    Fx <- cumsum(w) / sum(w)
+  }
   if (length(x) > 1) {
-    out <- switch(as.character(type),
+    result <- switch(as.character(type),
       `1` = stats::approx(Fx, x,
         xout = probs, ties = "ordered", rule = 2,
         method = "constant",
         f = 1
-      ),
-      `2` = stats::approx(Fx, x,
-        xout = probs, ties = "ordered",
-        rule = 2, method = "constant", f = 1 / 2
-      ),
+      )$y,
+      `2` = {
+        # The two inverses agree except at an interior cumulative weight.
+        breaks <- Fx[-length(Fx)]
+        tol <- 4 * .Machine$double.eps * probs
+        lo <- findInterval(probs - tol, breaks, left.open = TRUE) + 1L
+        hi <- findInterval(probs + tol, breaks) + 1L
+        lo[probs >= 1] <- length(x)
+        hi[probs <= 0] <- 1L
+        x[lo] / 2 + x[hi] / 2
+      },
       `4` = stats::approx(Fx,
         x,
         xout = probs, ties = "ordered", rule = 2,
         method = "linear"
-      )
+      )$y
     )
-    result <- out$y
   } else {
     result <- rep.int(x, length(probs))
   }
