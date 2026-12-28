@@ -1,5 +1,12 @@
 # ggstats (development version)
 
+**Improvements**
+
+* new arguments `labels_type` and `totals_type` (`"prop"`, `"count"` or
+  `"ratio"`) for `gglikert()`, `gglikert_stacked()` and `gglikert_side()`:
+  labels and totals can now display counts or ratios (e.g. `45/150`) instead
+  of proportions (#133)
+
 **Bug fix**
 
 * `weighted.quantile()` with `type = 2` now gives the same results as
