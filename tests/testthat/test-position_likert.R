@@ -131,3 +131,23 @@ test_that("likert_var() works", {
     "Stacking requires"
   )
 })
+
+test_that("position_likert() checks cutoff", {
+  library(ggplot2)
+  expect_error(
+    ggplot_build(
+      ggplot(diamonds) +
+        aes(y = clarity, fill = cut) +
+        geom_bar(position = position_likert(cutoff = -1))
+    ),
+    "cannot be negative"
+  )
+  expect_error(
+    ggplot_build(
+      ggplot(diamonds) +
+        aes(y = clarity, fill = cut) +
+        geom_bar(position = position_likert(cutoff = 99))
+    ),
+    "cannot be higher than the number of categories"
+  )
+})

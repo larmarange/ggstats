@@ -451,3 +451,55 @@ test_that("gglikert_side()", {
     )
   )
 })
+
+test_that("gglikert() accepts custom variable labels", {
+  skip_if_not_installed("labelled")
+  likert_levels <- c("SD", "D", "N", "A", "SA")
+  df <- dplyr::tibble(
+    q1 = factor(c("SD", "D", "N", "A", "SA"), levels = likert_levels),
+    q2 = factor(c("N", "A", "A", "SA", "SD"), levels = likert_levels)
+  )
+
+  expect_s3_class(
+    gglikert(df, variable_labels = list(q1 = "Ma question")),
+    "ggplot"
+  )
+})
+
+test_that(".prop_*() and .sort_*() accept non-factor input", {
+  w <- c(1, 1, 1)
+
+  expect_equal(.prop_higher(c(1, 2, 3), w), 0.5)
+  expect_equal(.prop_lower(c(1, 2, 3), w), 0.5)
+  expect_equal(.sort_mean(c(1, 2, 3), w), 2)
+  expect_equal(.sort_median(c(1, 2, 3), w), 2)
+})
+
+test_that("gglikert_stacked() and gglikert_side() handle numeric y", {
+  skip_if_not_installed("labelled")
+  likert_levels <- c("SD", "D", "N", "A", "SA")
+  df <- dplyr::tibble(
+    q1 = factor(c("SD", "D", "N", "A", "SA"), levels = likert_levels),
+    q2 = factor(c("N", "A", "A", "SA", "SD"), levels = likert_levels)
+  )
+  # a numeric column left out of `include` stays numeric after the pivot
+  df_grp <- dplyr::tibble(
+    q1 = factor(c("SD", "D", "N", "A", "SA"), levels = likert_levels),
+    grp = c(1, 2, 3, 4, 5)
+  )
+
+  expect_error(
+    gglikert_stacked(df, y = dplyr::everything()),
+    "should select only one column"
+  )
+  # non-factor y columns are converted to factors
+  expect_s3_class(
+    gglikert_stacked(df_grp, include = q1, y = grp),
+    "ggplot"
+  )
+  # coord_ratio is computed from unique values for non-factors
+  expect_s3_class(
+    gglikert_side(df_grp, side_values = "x", include = q1, y = grp),
+    "patchwork"
+  )
+})

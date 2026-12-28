@@ -115,3 +115,15 @@ test_that("undim() works", {
     c(a = 1, b = 2, c = 3)
   )
 })
+
+test_that("connect_points() handles degenerate inputs", {
+  # fewer than two observations: no connector to draw
+  expect_equal(nrow(connect_points(data.frame(x = 1, y = 1))), 0)
+  expect_equal(
+    nrow(connect_points(data.frame(x = numeric(0), y = numeric(0)))),
+    0
+  )
+  # single-column data must not be dropped to a vector
+  expect_equal(nrow(connect_points(data.frame(x = 1))), 0)
+  expect_equal(nrow(connect_points(data.frame(x = c(1, 2, 3)))), 7)
+})

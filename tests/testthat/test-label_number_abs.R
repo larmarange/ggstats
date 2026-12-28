@@ -18,4 +18,12 @@ test_that("label_*_abs() hide_below argument masks small values", {
     label_percent_abs(accuracy = 1, hide_below = 0.1)(c(NA, 0.5)),
     c(NA, "50%")
   )
+  expect_equal(
+    label_number_abs(accuracy = 0.01, hide_below = 0.1)(c(0.05, 0.5)),
+    c("", "0.50")
+  )
+  expect_equal(
+    label_number_abs(accuracy = 0.01, hide_below = 0.1)(c(NA, 0.5)),
+    c(NA, "0.50")
+  )
 })

@@ -28,3 +28,10 @@ test_that("ggsurvey works correctly", {
       geom_bar(position = "fill")
   )
 })
+
+test_that("ggsurvey() checks its input", {
+  expect_error(
+    ggsurvey(list()),
+    "survey.design"
+  )
+})
