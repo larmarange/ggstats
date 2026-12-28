@@ -564,8 +564,14 @@ test_that(".prop_*() are consistent with .count_*() / N", {
     .prop_higher(x, w, include_center = FALSE),
     .count_higher(x, w, include_center = FALSE) / N
   )
-  expect_equal(.prop_lower(x, w, cutoff = 1.5), .count_lower(x, w, cutoff = 1.5) / N)
-  expect_equal(.prop_higher(x, w, cutoff = 1.5), .count_higher(x, w, cutoff = 1.5) / N)
+  expect_equal(
+    .prop_lower(x, w, cutoff = 1.5),
+    .count_lower(x, w, cutoff = 1.5) / N
+  )
+  expect_equal(
+    .prop_higher(x, w, cutoff = 1.5),
+    .count_higher(x, w, cutoff = 1.5) / N
+  )
   expect_equal(
     .prop_lower(x, w, exclude_fill_values = "N"),
     .count_lower(x, w, exclude_fill_values = "N") / N

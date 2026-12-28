@@ -11,7 +11,7 @@
 ## usethis namespace: end
 NULL
 
-utils::globalVariables(c("prop", "count"))
+utils::globalVariables(c("prop", "count", "denominator"))
 
 # \lifecycle{experimental}
 # \lifecycle{maturing}
