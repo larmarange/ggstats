@@ -9,6 +9,8 @@
   `weighted.quantile()` (#136)
 * fixed the `dodged` argument being overwritten when passed to
   `ggcoef_dodged()` or `ggcoef_compare()` through `...`
+* `ggcoef_multinom()` now mentions itself in its deprecation message
+  instead of `ggcoef_multicomponents()`
 
 # ggstats 0.14.0
 
