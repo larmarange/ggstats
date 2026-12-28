@@ -17,7 +17,7 @@ label_percent_abs(..., hide_below = NULL)
 (i.e. an empty string \code{""} will be returned)}
 }
 \value{
-A "labelling" function, , i.e. a function that takes a vector and
+A "labelling" function, i.e. a function that takes a vector and
 returns a character vector of same length giving a label for each input
 value.
 }

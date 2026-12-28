@@ -21,12 +21,14 @@ gglikert(
   cutoff = NULL,
   data_fun = NULL,
   add_labels = TRUE,
+  labels_type = c("prop", "count", "ratio"),
   labels_size = 3.5,
   labels_color = "auto",
   labels_accuracy = 1,
   labels_suffix = "\%",
   labels_hide_below = 0.05,
   add_totals = TRUE,
+  totals_type = labels_type,
   totals_size = labels_size,
   totals_color = "black",
   totals_accuracy = labels_accuracy,
@@ -173,23 +175,32 @@ generated dataset at the end of \code{gglikert_data()}}
 
 \item{add_labels}{should percentage labels be added to the plot?}
 
+\item{labels_type}{what to display in the labels: proportions (\code{"prop"},
+the default), weighted counts (\code{"count"}), or the ratio \code{count/denominator}
+(\code{"ratio"}, e.g. \code{"45/150"})? Note that bars are always displayed as
+proportions, and the x axis is not affected by this argument.}
+
 \item{labels_size}{size of the percentage labels}
 
 \item{labels_color}{color of the percentage labels (\code{"auto"} to use
 \code{hex_bw()} to determine a font color based on background color)}
 
 \item{labels_accuracy}{accuracy of the percentages, see
-\code{\link[scales:label_percent]{scales::label_percent()}}}
+\code{\link[scales:label_percent]{scales::label_percent()}} (only used when \code{labels_type = "prop"})}
 
 \item{labels_suffix}{text displayed after the percentages, see
-\code{\link[scales:label_percent]{scales::label_percent()}}}
+\code{\link[scales:label_percent]{scales::label_percent()}} (only used when \code{labels_type = "prop"})}
 
 \item{labels_hide_below}{if provided, values below will be masked, see
-\code{\link[=label_percent_abs]{label_percent_abs()}}}
+\code{\link[=label_percent_abs]{label_percent_abs()}}; applied to proportions when \code{labels_type = "prop"},
+and to counts otherwise}
 
 \item{add_totals}{should the total proportions of negative and positive
 answers be added to plot? You could also use \code{"left"} or \code{"right"} to display
 totals only on one side.}
+
+\item{totals_type}{what to display in the totals (\code{"prop"}, \code{"count"} or
+\code{"ratio"}, see \code{labels_type}); defaults to \code{labels_type}}
 
 \item{totals_size}{size of the total proportions}
 
@@ -292,6 +303,18 @@ gglikert(df, sort = "ascending", sort_method = "mean")
 gglikert(df, reverse_likert = TRUE)
 
 gglikert(df, add_totals = FALSE, add_labels = FALSE)
+
+# Counts or ratios instead of proportions (labels and totals)
+gglikert(df, labels_type = "count")
+
+gglikert(df, labels_type = "ratio", labels_size = 2.5)
+
+gglikert(
+  df,
+  labels_type = "count",
+  totals_type = "ratio",
+  totals_include_center = TRUE
+)
 
 gglikert(
   df,
